@@ -6,15 +6,41 @@
   <title>雀神計分簿 — 香港牌 &amp; 跑馬仔</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+      touch-action: manipulation;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-text-size-adjust: 100%;
+    }
     body {
       font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: #f3f6f4;
       color: #132a1e;
       -webkit-tap-highlight-color: transparent;
+    }
+    input, textarea, select {
+      font-size: 16px !important;
+      -webkit-user-select: text;
+      user-select: text;
+      touch-action: manipulation;
+    }
+    button, a, .mj-tile {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .seat-card, .seat-card * {
+      -webkit-user-select: none !important;
+      user-select: none !important;
+      -webkit-touch-callout: none !important;
+      touch-action: manipulation;
     }
     .mahjong-felt {
       background: linear-gradient(135deg, #0b462d 0%, #115e3d 55%, #0a3b26 100%);
@@ -105,13 +131,13 @@
         <i data-lucide="trophy" class="w-4 h-4 shrink-0"></i>
         <span>記分板</span>
       </button>
-      <button type="button" data-tab="guide" class="tab-btn flex-1 py-2.5 text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 border-b-2 transition whitespace-nowrap">
-        <i data-lucide="book-open" class="w-4 h-4 shrink-0"></i>
-        <span>番種</span>
-      </button>
       <button type="button" data-tab="history" class="tab-btn flex-1 py-2.5 text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 border-b-2 transition whitespace-nowrap">
         <i data-lucide="history" class="w-4 h-4 shrink-0"></i>
         <span>紀錄</span>
+      </button>
+      <button type="button" data-tab="guide" class="tab-btn flex-1 py-2.5 text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 border-b-2 transition whitespace-nowrap">
+        <i data-lucide="book-open" class="w-4 h-4 shrink-0"></i>
+        <span>番種</span>
       </button>
     </nav>
   </header>
@@ -153,12 +179,17 @@
                 <div class="text-[10px] text-amber-300 font-bold uppercase tracking-wider">本局過數</div>
                 <div id="tableRoundPayoutText" class="text-xs text-white font-semibold truncate">長按贏家計分，即時顯示邊個俾幾多錢</div>
               </div>
-              <button id="btnResetTableMoney" type="button" class="shrink-0 text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-amber-200 border border-white/20 transition">
-                重置本局金錢
-              </button>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button id="btnResetTableMoney" type="button" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-amber-200 border border-white/20 transition">
+                  重置本局金錢
+                </button>
+                <button id="btnOpenStartSessionHome" type="button" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-emerald-950 shadow-sm transition">
+                  開始新組局
+                </button>
+              </div>
             </div>
             <div class="flex items-center justify-between text-[11px] text-emerald-100/80 px-1">
-              <span>👆 短按玩家：改名／設定</span>
+              <span>👆 短按玩家：設莊家／設定</span>
               <span>👇 長按玩家：開始計分</span>
             </div>
           </div>
@@ -223,12 +254,6 @@
             <p class="text-xs text-gray-500">各款食糊牌組圖示同對應番數（可疊加計算至封頂）</p>
           </div>
           <span id="guideCapBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">目前 8 番封頂</span>
-        </div>
-        <!-- Beginner 30-second How-to-Count-Fan Box -->
-        <div class="rounded-xl bg-emerald-50 border border-emerald-200/80 p-3 space-y-1.5 text-xs text-emerald-950 leading-relaxed">
-          <div class="font-extrabold text-emerald-900">💡 新手 30 秒睇明點計番</div>
-          <p>總番數 ＝ <b>牌型番數</b> ＋ <b>花牌番數</b> ＋ <b>食糊方式附加番</b>，全部逐項加埋，加到封頂番數就停。</p>
-          <p class="text-[11px] text-emerald-800">例：<b>混一色 (3番)</b> ＋ <b>對對糊 (3番)</b> ＋ <b>自摸 (1番)</b> ＋ <b>無花 (1番)</b> ＝ <b>8 番（爆棚）</b>。<br/>基本術語：<b>順子</b>＝三隻連續數（如一二三萬）；<b>刻子</b>＝三隻一樣；<b>將眼</b>＝一對相同嘅牌。</p>
         </div>
         <div class="flex flex-wrap gap-1.5">
           <button type="button" data-guide-cat="all" class="guide-cat-btn text-xs px-3 py-1.5 rounded-full font-semibold transition">全部</button>
@@ -411,12 +436,45 @@
           </button>
         </div>
 
+        <!-- STEP C: LOCAL PHOTO CROPPER -->
+        <div id="flowStepCrop" class="hidden space-y-3">
+          <div class="rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-950 font-medium">
+            拖動黃框框選牌組（如牌面打直，先按「旋轉 90° ↻」）
+          </div>
+
+          <div id="cropStage" class="relative w-full bg-gray-900 rounded-xl overflow-hidden select-none touch-none flex items-center justify-center">
+            <img id="cropSourceImg" src="" alt="裁切預覽" class="block max-w-full max-h-[50vh] pointer-events-none select-none" />
+            <!-- Darkened overlay + movable/resizable crop box -->
+            <div id="cropBox" class="absolute border-2 border-amber-400 shadow-[0_0_0_9999px_rgba(0,0,0,0.58)] cursor-move touch-none">
+              <div class="crop-handle" data-handle="nw" style="position:absolute;top:-10px;left:-10px;width:24px;height:24px;border-top:4px solid #fbbf24;border-left:4px solid #fbbf24;border-radius:4px 0 0 0;"></div>
+              <div class="crop-handle" data-handle="ne" style="position:absolute;top:-10px;right:-10px;width:24px;height:24px;border-top:4px solid #fbbf24;border-right:4px solid #fbbf24;border-radius:0 4px 0 0;"></div>
+              <div class="crop-handle" data-handle="sw" style="position:absolute;bottom:-10px;left:-10px;width:24px;height:24px;border-bottom:4px solid #fbbf24;border-left:4px solid #fbbf24;border-radius:0 0 0 4px;"></div>
+              <div class="crop-handle" data-handle="se" style="position:absolute;bottom:-10px;right:-10px;width:24px;height:24px;border-bottom:4px solid #fbbf24;border-right:4px solid #fbbf24;border-radius:0 0 4px 0;"></div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex gap-1.5 flex-wrap">
+              <button id="btnCropRotate" type="button" class="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900">旋轉 90° ↻</button>
+              <button id="btnCropPresetRow" type="button" class="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-800">橫排框</button>
+              <button id="btnCropPresetCol" type="button" class="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-800">直排框</button>
+              <button id="btnCropPresetFull" type="button" class="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-800">全張</button>
+            </div>
+            <button id="btnCropPickAnother" type="button" class="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700">換相</button>
+          </div>
+
+          <button id="btnConfirmCropAndRun" type="button" class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-sm transition">
+            確認裁切並識牌 →
+          </button>
+        </div>
+
         <!-- STEP B: TILE PICKER & PHOTO RECOGNITION RESULT -->
         <div id="flowStepTiles" class="hidden space-y-3">
           <!-- AI Photo Feedback Banner (only shown when triggered via 影相) -->
           <div id="flowAiBanner" class="hidden rounded-xl p-3 text-xs leading-relaxed flex items-start justify-between gap-2">
             <div id="flowAiBannerText" class="flex-1"></div>
             <div class="flex gap-1.5 shrink-0">
+              <button id="btnCancelAiReq" type="button" class="hidden px-2 py-1 rounded-lg bg-red-600 text-white text-[11px] font-bold">停止</button>
               <button id="btnRetakePhoto" type="button" class="px-2 py-1 rounded-lg bg-white/80 border border-current text-[11px] font-bold">重影</button>
               <button id="btnPickGallery" type="button" class="px-2 py-1 rounded-lg bg-white/80 border border-current text-[11px] font-bold">相簿</button>
             </div>
@@ -517,6 +575,71 @@
     </div>
   </div>
 
+  <!-- ==================== START NEW SESSION MODAL (麻雀枱方位填寫玩家姓名) ==================== -->
+  <div id="startSessionModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl shadow-2xl p-4 sm:p-5 space-y-3.5">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl mahjong-felt text-white flex items-center justify-center text-base shadow-sm">🀄</div>
+          <div>
+            <h3 class="text-base font-extrabold text-gray-900">開始新組局</h3>
+            <p class="text-[11px] text-gray-500">按麻雀枱方位填寫四位玩家姓名，並揀選開局莊家</p>
+          </div>
+        </div>
+        <button id="btnCloseStartSession" type="button" class="p-1.5 rounded-lg hover:bg-gray-100 text-gray-400">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Mini Mahjong Table matching Home layout: 上北 下南 左西 右東 -->
+      <div class="table-wood rounded-2xl p-2">
+        <div class="table-felt-inner rounded-xl p-2.5 border border-emerald-400/20">
+          <div class="grid grid-cols-3 gap-2 items-center">
+            <!-- Top: 北 (3) -->
+            <div></div>
+            <div class="rounded-xl bg-emerald-950/65 border border-white/15 p-2 text-center space-y-1.5">
+              <div class="text-[10px] font-extrabold text-amber-200">北（上）</div>
+              <input id="startName3" type="text" maxlength="12" placeholder="北位玩家" class="w-full rounded-lg bg-white/95 text-gray-900 px-2 py-1.5 text-xs font-bold text-center focus:outline-none focus:ring-2 focus:ring-amber-400" />
+              <button type="button" data-start-dealer="3" class="start-dealer-btn w-full py-1 rounded-lg text-[10px] font-bold transition">莊家</button>
+            </div>
+            <div></div>
+
+            <!-- Middle: 西 (2) | Center | 東 (0) -->
+            <div class="rounded-xl bg-emerald-950/65 border border-white/15 p-2 text-center space-y-1.5">
+              <div class="text-[10px] font-extrabold text-amber-200">西（左）</div>
+              <input id="startName2" type="text" maxlength="12" placeholder="西位玩家" class="w-full rounded-lg bg-white/95 text-gray-900 px-2 py-1.5 text-xs font-bold text-center focus:outline-none focus:ring-2 focus:ring-amber-400" />
+              <button type="button" data-start-dealer="2" class="start-dealer-btn w-full py-1 rounded-lg text-[10px] font-bold transition">莊家</button>
+            </div>
+
+            <div class="flex flex-col items-center justify-center text-center py-2 px-1 rounded-xl bg-black/25 border border-white/10 min-h-[84px]">
+              <span class="text-xs font-extrabold text-amber-300">東圈開局</span>
+              <span class="text-[10px] text-emerald-100/85 mt-1 leading-tight">開局後姓名鎖定<br/>結算後可重設</span>
+            </div>
+
+            <div class="rounded-xl bg-emerald-950/65 border border-white/15 p-2 text-center space-y-1.5">
+              <div class="text-[10px] font-extrabold text-amber-200">東（右）</div>
+              <input id="startName0" type="text" maxlength="12" placeholder="東位玩家" class="w-full rounded-lg bg-white/95 text-gray-900 px-2 py-1.5 text-xs font-bold text-center focus:outline-none focus:ring-2 focus:ring-amber-400" />
+              <button type="button" data-start-dealer="0" class="start-dealer-btn w-full py-1 rounded-lg text-[10px] font-bold transition">莊家</button>
+            </div>
+
+            <!-- Bottom: 南 (1) -->
+            <div></div>
+            <div class="rounded-xl bg-emerald-950/65 border border-white/15 p-2 text-center space-y-1.5">
+              <div class="text-[10px] font-extrabold text-amber-200">南（下）</div>
+              <input id="startName1" type="text" maxlength="12" placeholder="南位玩家" class="w-full rounded-lg bg-white/95 text-gray-900 px-2 py-1.5 text-xs font-bold text-center focus:outline-none focus:ring-2 focus:ring-amber-400" />
+              <button type="button" data-start-dealer="1" class="start-dealer-btn w-full py-1 rounded-lg text-[10px] font-bold transition">莊家</button>
+            </div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+
+      <button id="btnConfirmStartSession" type="button" class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-sm transition">
+        確認開始組局
+      </button>
+    </div>
+  </div>
+
   <!-- ==================== PLAYER QUICK EDIT MODAL (SHORT PRESS) ==================== -->
   <div id="playerEditModal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white w-full sm:max-w-sm rounded-t-3xl sm:rounded-2xl shadow-2xl p-5 space-y-4">
@@ -530,18 +653,21 @@
         </button>
       </div>
       <div class="space-y-3">
-        <div>
-          <label class="block text-xs font-bold text-gray-600 mb-1">玩家名稱</label>
-          <input id="editSeatNameInput" type="text" maxlength="12" placeholder="輸入玩家名" class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+        <div class="rounded-xl bg-gray-50 border border-gray-200 px-3.5 py-2.5 flex items-center justify-between gap-2">
+          <div>
+            <div class="text-[11px] font-semibold text-gray-500">玩家名稱</div>
+            <div id="editSeatLockedName" class="text-base font-extrabold text-gray-900">阿東</div>
+          </div>
+          <span id="editSeatLockBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-gray-200 text-gray-700">組局進行中已鎖定</span>
         </div>
         <div class="grid grid-cols-2 gap-2">
-          <button id="btnSetAsDealer" type="button" class="py-2 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold transition">設為現任莊家</button>
-          <button id="btnJumpFullSettings" type="button" class="py-2 px-3 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold transition">更多規則設定 ⚙</button>
+          <button id="btnSetAsDealer" type="button" class="py-2.5 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold transition">設為現任莊家</button>
+          <button id="btnJumpFullSettings" type="button" class="py-2.5 px-3 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold transition">更多規則設定 ⚙</button>
         </div>
+        <button id="btnEditToScore" type="button" class="w-full py-2.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition">呢位玩家食糊・直接去計分 →</button>
       </div>
-      <div class="flex justify-end gap-2 pt-1">
-        <button id="btnCancelPlayerEdit" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold text-gray-600 bg-gray-100 hover:bg-gray-200 transition">取消</button>
-        <button id="btnSavePlayerEdit" type="button" class="px-5 py-2 rounded-xl text-xs font-bold text-white bg-emerald-700 hover:bg-emerald-800 shadow-sm transition">儲存名稱</button>
+      <div class="flex justify-end pt-1">
+        <button id="btnCancelPlayerEdit" type="button" class="px-5 py-2 rounded-xl text-xs font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 transition">關閉</button>
       </div>
     </div>
   </div>
@@ -654,31 +780,76 @@
           <div>
             <label class="block text-[11px] font-semibold text-blue-900 mb-1">服務供應商</label>
             <select id="cfgAiProvider" class="w-full rounded-lg border border-blue-300 bg-white px-2.5 py-2 text-xs font-semibold text-blue-950">
-              <option value="openrouter">OpenRouter（香港免 VPN 推薦・有免費額度）</option>
-              <option value="custom">自訂 OpenAI 相容介面（通義千問 Qwen-VL 等）</option>
-              <option value="gemini">Google Gemini 直連（需支援地區或 VPN）</option>
+              <option value="onnx_hybrid">ONNX 本地模型（免費極準＋可選 AI 補花）</option>
+              <option value="openrouter">AI 雲端識牌（OpenRouter）</option>
             </select>
           </div>
           <div>
             <label class="block text-[11px] font-semibold text-blue-900 mb-1">API Key</label>
             <input id="cfgApiKey" type="password" placeholder="貼上 API Key（如 sk-or-...）" class="w-full rounded-lg border border-blue-300 bg-white px-3 py-2 text-xs font-mono" />
           </div>
+          <div id="cfgOnnxWrap" class="hidden space-y-2 p-2.5 rounded-lg bg-emerald-50 border border-emerald-200">
+            <div>
+              <label class="block text-[11px] font-semibold text-emerald-900 mb-1">選擇 ONNX 模型大小（需對應倉庫檔案名）</label>
+              <div class="grid grid-cols-4 gap-1.5 mb-2">
+                <button type="button" data-onnx-path="./mahjong-nano.onnx" class="pick-onnx-btn text-xs font-bold py-1.5 rounded-lg border bg-white border-emerald-200 text-emerald-900 hover:bg-emerald-100 transition">Nano</button>
+                <button type="button" data-onnx-path="./mahjong-small.onnx" class="pick-onnx-btn text-xs font-bold py-1.5 rounded-lg border bg-white border-emerald-200 text-emerald-900 hover:bg-emerald-100 transition">Small（預設）</button>
+                <button type="button" data-onnx-path="./mahjong-medium.onnx" class="pick-onnx-btn text-xs font-bold py-1.5 rounded-lg border bg-white border-emerald-200 text-emerald-900 hover:bg-emerald-100 transition">Medium</button>
+                <button type="button" data-onnx-path="./mahjong-large.onnx" class="pick-onnx-btn text-xs font-bold py-1.5 rounded-lg border bg-white border-emerald-200 text-emerald-900 hover:bg-emerald-100 transition">Large</button>
+              </div>
+              <label class="block text-[11px] font-semibold text-emerald-900 mb-1">ONNX 模型路徑 / URL</label>
+              <input id="cfgOnnxUrl" type="text" placeholder="./mahjong-small.onnx" class="w-full rounded-lg border border-emerald-300 bg-white px-2.5 py-1.5 text-sm font-mono text-emerald-950" />
+            </div>
+            <label class="flex items-center gap-2 text-xs font-semibold text-emerald-950 cursor-pointer">
+              <input id="cfgOnnxFlowerAi" type="checkbox" class="w-4 h-4 accent-emerald-700 rounded" />
+              <span>花牌交由 OpenRouter AI 補判（需填下方 API Key）</span>
+            </label>
+          </div>
           <div id="cfgCustomUrlWrap" class="hidden">
             <label class="block text-[11px] font-semibold text-blue-900 mb-1">API Endpoint URL</label>
             <input id="cfgCustomUrl" type="url" placeholder="https://dashscope-intl.aliyuncs.com/compatible-mode/v1/chat/completions" class="w-full rounded-lg border border-blue-300 bg-white px-3 py-1.5 text-xs font-mono" />
           </div>
-          <div class="flex items-center justify-between gap-2 flex-wrap">
-            <div class="flex-1 min-w-[180px]">
-              <label class="block text-[11px] font-semibold text-blue-900 mb-1">視覺模型名稱</label>
-              <input id="cfgAiModel" type="text" list="aiModelSuggestions" class="w-full rounded-lg border border-blue-200 bg-white px-2.5 py-1.5 text-xs font-mono text-blue-950" />
-              <datalist id="aiModelSuggestions">
-                <option value="openrouter/free"></option>
-                <option value="google/gemini-2.5-flash"></option>
-                <option value="openai/gpt-4o-mini"></option>
-                <option value="qwen-vl-max"></option>
-              </datalist>
+          <div class="space-y-2">
+            <div>
+              <label class="block text-[11px] font-semibold text-blue-900 mb-1">識牌模式（免費 / 付費高精度）</label>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button id="btnAiTierFree" type="button" class="py-1.5 px-2 rounded-lg border text-xs font-bold transition">免費模式（HK$0）</button>
+                <button id="btnAiTierPaid" type="button" class="py-1.5 px-2 rounded-lg border text-xs font-bold transition">付費高精度（約HK$0.003/張）</button>
+              </div>
             </div>
-            <a id="cfgApiHelpLink" href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer" class="text-[11px] text-blue-700 underline font-medium self-end pb-1.5">前往 OpenRouter 拎 Key ↗</a>
+
+            <div id="aiTierFreeBox" class="space-y-1.5">
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-pick-model="google/gemma-4-31b-it:free" class="pick-model-btn text-[11px] px-2 py-1 rounded-md bg-white border border-blue-200 text-blue-900 hover:bg-blue-100 font-medium">Gemma 4 31B（免費）</button>
+                <button type="button" data-pick-model="qwen/qwen2.5-vl-72b-instruct:free" class="pick-model-btn text-[11px] px-2 py-1 rounded-md bg-white border border-blue-200 text-blue-900 hover:bg-blue-100 font-medium">Qwen 2.5 VL（免費）</button>
+                <button type="button" data-pick-model="openrouter/free" class="pick-model-btn text-[11px] px-2 py-1 rounded-md bg-white border border-blue-200 text-blue-900 hover:bg-blue-100 font-medium">自動免費路由</button>
+              </div>
+            </div>
+
+            <div id="aiTierPaidBox" class="hidden space-y-1.5">
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-pick-model="qwen/qwen3-vl-235b-a22b-instruct" class="pick-model-btn text-[11px] px-2 py-1 rounded-md bg-white border border-amber-300 text-amber-950 hover:bg-amber-50 font-medium">Qwen3 VL 235B（~HK$0.003/張・香港可用）</button>
+                <button type="button" data-pick-model="qwen/qwen2.5-vl-72b-instruct" class="pick-model-btn text-[11px] px-2 py-1 rounded-md bg-white border border-amber-300 text-amber-950 hover:bg-amber-50 font-medium">Qwen2.5 VL 72B（~HK$0.007/張・香港可用）</button>
+                <button type="button" data-pick-model="meta-llama/llama-4-maverick" class="pick-model-btn text-[11px] px-2 py-1 rounded-md bg-white border border-amber-300 text-amber-950 hover:bg-amber-50 font-medium">Llama 4 Maverick（~HK$0.004/張・香港可用）</button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex-1 min-w-[180px]">
+                <label class="block text-[11px] font-semibold text-blue-900 mb-1">視覺模型名稱</label>
+                <input id="cfgAiModel" type="text" list="aiModelSuggestions" class="w-full rounded-lg border border-blue-200 bg-white px-2.5 py-1.5 text-sm font-mono text-blue-950" />
+                <datalist id="aiModelSuggestions">
+                  <option value="google/gemma-4-31b-it:free"></option>
+                  <option value="qwen/qwen2.5-vl-72b-instruct:free"></option>
+                  <option value="openrouter/free"></option>
+                  <option value="qwen/qwen3-vl-235b-a22b-instruct"></option>
+                  <option value="qwen/qwen2.5-vl-72b-instruct"></option>
+                  <option value="meta-llama/llama-4-maverick"></option>
+                  <option value="qwen-vl-max"></option>
+                </datalist>
+              </div>
+              <a id="cfgApiHelpLink" href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer" class="text-[11px] text-blue-700 underline font-medium self-end pb-1.5">OpenRouter Key／增值 ↗</a>
+            </div>
           </div>
         </div>
       </div>
@@ -768,7 +939,9 @@
           aiProvider: 'openrouter',
           apiKey: '',
           aiModel: 'openrouter/free',
-          customBaseUrl: 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1/chat/completions'
+          customBaseUrl: 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1/chat/completions',
+          onnxModelUrl: './mahjong-small.onnx',
+          onnxFlowerAi: true
         },
         players: [
           { id: 0, name: '阿東', score: 0, wins: 0, zimos: 0, chongs: 0 },
@@ -779,6 +952,7 @@
         roundWind: 0,
         dealerIndex: 0,
         // Current active session rounds
+        sessionStarted: false,
         currentSessionDate: todayDateStr(),
         history: [],
         // Archived sessions (組局紀錄)
@@ -823,6 +997,9 @@
           }
           if (!merged.config.apiKey && merged.config.aiModel === 'google/gemini-2.5-flash') {
             merged.config.aiModel = 'openrouter/free';
+          }
+          if (merged.history.length > 0) {
+            merged.sessionStarted = true;
           }
           return merged;
         } catch (e) {
@@ -1171,10 +1348,12 @@
         state.tableRoundSummary = '';
         state.roundWind = 0;
         state.dealerIndex = 0;
+        state.sessionStarted = false;
         state.currentSessionDate = todayDateStr();
         saveState();
         renderAll();
         showToast('組局已結算並封存到「紀錄」頁！');
+        openStartSessionModal();
       }
 
       function advanceDealer(notify) {
@@ -1298,6 +1477,7 @@
           });
           card.addEventListener('pointerleave', cancelPress);
           card.addEventListener('pointercancel', cancelPress);
+          card.addEventListener('selectstart', e => e.preventDefault());
           card.addEventListener('contextmenu', e => e.preventDefault());
           slot.appendChild(card);
         });
@@ -1606,6 +1786,11 @@
       };
 
       function openScoreFlowModal(winnerIdx) {
+        if (!state.sessionStarted) {
+          showToast('請先填寫四位玩家姓名開始組局');
+          openStartSessionModal();
+          return;
+        }
         flow.winner = winnerIdx;
         flow.loser = (winnerIdx + 1) % 4;
         flow.winType = 'zimo';
@@ -1647,6 +1832,7 @@
 
         document.getElementById('flowStepMenu').classList.toggle('hidden', flow.step !== 'menu');
         document.getElementById('flowStepFan').classList.toggle('hidden', flow.step !== 'fan');
+        document.getElementById('flowStepCrop').classList.toggle('hidden', flow.step !== 'crop');
         document.getElementById('flowStepTiles').classList.toggle('hidden', flow.step !== 'tiles');
 
         if (flow.step === 'menu') {
@@ -1654,9 +1840,12 @@
           document.getElementById('menuFanTitle').textContent = isHk ? '直接入番數（計番機）' : '跑馬仔計分（揀馬數／記槓）';
           document.getElementById('menuFanDesc').textContent = isHk ? '點選常見番種自動加總，或直接加減番數計錢' : '揀中馬數即時過數，或記明槓／暗槓';
           renderAiQuota();
+          if (state.config.aiProvider === 'openrouter' && state.config.apiKey) fetchOpenRouterQuota(false);
         } else if (flow.step === 'fan') {
           document.getElementById('scoreFlowSubtitle').textContent = isHk ? '直接入番數・計番機' : '跑馬仔快速計分';
           renderFlowFanStep();
+        } else if (flow.step === 'crop') {
+          document.getElementById('scoreFlowSubtitle').textContent = '裁切牌組';
         } else if (flow.step === 'tiles') {
           document.getElementById('scoreFlowSubtitle').textContent = flow.fromPhoto ? '影相 AI 識牌・確認微調' : '直接入牌組・自動計番';
           renderFlowTilesStep();
@@ -1902,35 +2091,150 @@
         confirmBtn.disabled = false;
       }
 
-      // ===================== INSTANT CAMERA & AI VISION =====================
+      // ===================== LOCAL CROPPER + MINIMALIST AI TILE EXTRACTOR =====================
+      let cropImgObj = null;
+      let cropRect = { x: 0.05, y: 0.25, w: 0.90, h: 0.45 }; // normalized 0..1
+      let activeAiAbort = null;
+      let aiTimerInterval = null;
+
+      function applyCropBoxCss() {
+        const imgEl = document.getElementById('cropSourceImg');
+        const stage = document.getElementById('cropStage');
+        const box = document.getElementById('cropBox');
+        if (!imgEl || !stage || !box) return;
+        const sRect = stage.getBoundingClientRect();
+        const iRect = imgEl.getBoundingClientRect();
+        if (iRect.width <= 0 || iRect.height <= 0) return;
+        const offX = iRect.left - sRect.left;
+        const offY = iRect.top - sRect.top;
+        box.style.left = (offX + cropRect.x * iRect.width) + 'px';
+        box.style.top = (offY + cropRect.y * iRect.height) + 'px';
+        box.style.width = (cropRect.w * iRect.width) + 'px';
+        box.style.height = (cropRect.h * iRect.height) + 'px';
+      }
+
       function handleDirectPhotoFile(file) {
         if (!file) return;
         flow.fromPhoto = true;
-        flow.step = 'tiles';
-        renderScoreFlow();
-
         const reader = new FileReader();
         reader.onload = (e) => {
           const img = new Image();
           img.onload = () => {
-            const maxDim = 1280;
-            let w = img.width, h = img.height;
-            if (w > maxDim || h > maxDim) {
-              if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
-              else { w = Math.round(w * maxDim / h); h = maxDim; }
-            }
-            const canvas = document.createElement('canvas');
-            canvas.width = w; canvas.height = h;
-            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-            const b64 = canvas.toDataURL('image/jpeg', 0.85).split(',')[1];
-            runAiTileRecognition(b64, 'image/jpeg');
+            cropImgObj = img;
+            cropRect = { x: 0.05, y: 0.25, w: 0.90, h: 0.45 };
+            const imgEl = document.getElementById('cropSourceImg');
+            imgEl.onload = () => setTimeout(applyCropBoxCss, 40);
+            imgEl.src = e.target.result;
+            flow.step = 'crop';
+            renderScoreFlow();
+            setTimeout(applyCropBoxCss, 80);
           };
           img.src = e.target.result;
         };
         reader.readAsDataURL(file);
       }
 
-      function showFlowAiBanner(tone, msg) {
+      function rotateCropImage90() {
+        if (!cropImgObj) return;
+        const c = document.createElement('canvas');
+        c.width = cropImgObj.height;
+        c.height = cropImgObj.width;
+        const ctx = c.getContext('2d');
+        ctx.translate(c.width / 2, c.height / 2);
+        ctx.rotate(Math.PI / 2);
+        ctx.drawImage(cropImgObj, -cropImgObj.width / 2, -cropImgObj.height / 2);
+        const rotatedUrl = c.toDataURL('image/jpeg', 0.9);
+        const newImg = new Image();
+        newImg.onload = () => {
+          cropImgObj = newImg;
+          cropRect = { x: 0.05, y: 0.25, w: 0.90, h: 0.45 };
+          const imgEl = document.getElementById('cropSourceImg');
+          imgEl.onload = () => setTimeout(applyCropBoxCss, 40);
+          imgEl.src = rotatedUrl;
+        };
+        newImg.src = rotatedUrl;
+      }
+
+      // Interactive Touch & Mouse Crop Box Drag / Resize
+      (function initCropGestures() {
+        const box = document.getElementById('cropBox');
+        let mode = null; // 'move' | 'nw' | 'ne' | 'sw' | 'se'
+        let startX = 0, startY = 0, startRect = null;
+
+        box.addEventListener('pointerdown', (e) => {
+          const handle = e.target.closest('.crop-handle');
+          mode = handle ? handle.dataset.handle : 'move';
+          startX = e.clientX;
+          startY = e.clientY;
+          startRect = { ...cropRect };
+          box.setPointerCapture(e.pointerId);
+          e.preventDefault();
+        });
+
+        box.addEventListener('pointermove', (e) => {
+          if (!mode || !startRect) return;
+          const iRect = document.getElementById('cropSourceImg').getBoundingClientRect();
+          if (iRect.width <= 0 || iRect.height <= 0) return;
+          const dx = (e.clientX - startX) / iRect.width;
+          const dy = (e.clientY - startY) / iRect.height;
+          const minSize = 0.12;
+
+          let { x, y, w, h } = startRect;
+          if (mode === 'move') {
+            x = Math.max(0, Math.min(1 - w, x + dx));
+            y = Math.max(0, Math.min(1 - h, y + dy));
+          } else {
+            if (mode.includes('w')) {
+              const nx = Math.max(0, Math.min(x + w - minSize, x + dx));
+              w = (x + w) - nx; x = nx;
+            }
+            if (mode.includes('e')) {
+              w = Math.max(minSize, Math.min(1 - x, w + dx));
+            }
+            if (mode.includes('n')) {
+              const ny = Math.max(0, Math.min(y + h - minSize, y + dy));
+              h = (y + h) - ny; y = ny;
+            }
+            if (mode.includes('s')) {
+              h = Math.max(minSize, Math.min(1 - y, h + dy));
+            }
+          }
+          cropRect = { x, y, w, h };
+          applyCropBoxCss();
+        });
+
+        const endDrag = () => { mode = null; startRect = null; };
+        box.addEventListener('pointerup', endDrag);
+        box.addEventListener('pointercancel', endDrag);
+        window.addEventListener('resize', () => { if (flow.step === 'crop') applyCropBoxCss(); });
+      })();
+
+      function confirmCropAndAnalyze() {
+        if (!cropImgObj) return;
+        const sx = Math.round(cropRect.x * cropImgObj.width);
+        const sy = Math.round(cropRect.y * cropImgObj.height);
+        const sw = Math.max(10, Math.round(cropRect.w * cropImgObj.width));
+        const sh = Math.max(10, Math.round(cropRect.h * cropImgObj.height));
+
+        // Area-based scaling: keep wide 14-tile strips up to 2200px wide so every tile (白板, 發, 筒, 索) stays sharp
+        const maxArea = 1280 * 960;
+        const maxSide = 2200;
+        let scale = 1;
+        if (sw * sh > maxArea) scale = Math.min(scale, Math.sqrt(maxArea / (sw * sh)));
+        if (Math.max(sw, sh) * scale > maxSide) scale = maxSide / Math.max(sw, sh);
+        const tw = Math.max(10, Math.round(sw * scale));
+        const th = Math.max(10, Math.round(sh * scale));
+        const canvas = document.createElement('canvas');
+        canvas.width = tw; canvas.height = th;
+        canvas.getContext('2d').drawImage(cropImgObj, sx, sy, sw, sh, 0, 0, tw, th);
+        const b64 = canvas.toDataURL('image/jpeg', 0.88).split(',')[1];
+
+        flow.step = 'tiles';
+        renderScoreFlow();
+        runAiTileRecognition(b64, 'image/jpeg', canvas);
+      }
+
+      function showFlowAiBanner(tone, msg, loading) {
         const box = document.getElementById('flowAiBanner');
         const styles = {
           blue: 'bg-blue-50 border border-blue-200 text-blue-900',
@@ -1940,30 +2244,256 @@
         };
         box.className = `rounded-xl p-3 text-xs leading-relaxed flex items-start justify-between gap-2 ${styles[tone] || styles.blue}`;
         document.getElementById('flowAiBannerText').textContent = msg;
+        document.getElementById('btnCancelAiReq').classList.toggle('hidden', !loading);
         box.classList.remove('hidden');
       }
 
-      async function runAiTileRecognition(base64, mime) {
+      function stopAiTimer() {
+        if (aiTimerInterval) { clearInterval(aiTimerInterval); aiTimerInterval = null; }
+      }
+
+      let cachedOnnxSession = null;
+      let cachedOnnxUrl = '';
+
+      // 42-class Roboflow / AR-Mahjong-Assistant label order
+      const YOLO_42_LABELS = [
+        '1s','1m','1p','f5','f1',
+        '2s','2m','2p','f6','f2',
+        '3s','3m','3p','f7','f3',
+        '4s','4m','4p','f8','f4',
+        '5s','5m','5p',
+        '6s','6m','6p',
+        '7s','7m','7p',
+        '8s','8m','8p',
+        '9s','9m','9p',
+        '1z','6z','4z','5z','2z','7z','3z'
+      ];
+      // 34 / 38-class Mahjong-YOLO label order
+      const YOLO_38_LABELS = [
+        '1m','2m','3m','4m','5m','6m','7m','8m','9m','5m',
+        '1p','2p','3p','4p','5p','6p','7p','8p','9p','5p',
+        '1s','2s','3s','4s','5s','6s','7s','8s','9s','5s',
+        '1z','2z','3z','4z','7z','6z','5z', null
+      ];
+      const YOLO_34_LABELS = [
+        '1m','2m','3m','4m','5m','6m','7m','8m','9m',
+        '1p','2p','3p','4p','5p','6p','7p','8p','9p',
+        '1s','2s','3s','4s','5s','6s','7s','8s','9s',
+        '1z','2z','3z','4z','5z','6z','7z'
+      ];
+
+      function boxIoU(a, b) {
+        const ix1 = Math.max(a.x1, b.x1), iy1 = Math.max(a.y1, b.y1);
+        const ix2 = Math.min(a.x2, b.x2), iy2 = Math.min(a.y2, b.y2);
+        const inter = Math.max(0, ix2 - ix1) * Math.max(0, iy2 - iy1);
+        if (inter <= 0) return 0;
+        const areaA = (a.x2 - a.x1) * (a.y2 - a.y1);
+        const areaB = (b.x2 - b.x1) * (b.y2 - b.y1);
+        return inter / Math.max(1e-6, areaA + areaB - inter);
+      }
+
+      async function runOnnxTileRecognition(srcCanvas) {
+        if (typeof ort === 'undefined') throw new Error('ONNX 引擎尚未載入，請檢查網絡連線');
+        ort.env.wasm.wasmPaths = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/';
+        const modelUrl = (state.config.onnxModelUrl || './mahjong-small.onnx').trim();
+        if (!cachedOnnxSession || cachedOnnxUrl !== modelUrl) {
+          showFlowAiBanner('blue', '正在載入本地 ONNX 模型（首次需下載數 MB，之後會快取）...', true);
+          cachedOnnxSession = await ort.InferenceSession.create(modelUrl, { executionProviders: ['wasm'] });
+          cachedOnnxUrl = modelUrl;
+        }
+        showFlowAiBanner('blue', '本地 ONNX 模型正在極速辨識牌面...', true);
+
+        const size = 640;
+        const lb = document.createElement('canvas');
+        lb.width = size; lb.height = size;
+        const lctx = lb.getContext('2d');
+        lctx.fillStyle = '#727272';
+        lctx.fillRect(0, 0, size, size);
+        const scale = Math.min(size / srcCanvas.width, size / srcCanvas.height);
+        const nw = Math.round(srcCanvas.width * scale);
+        const nh = Math.round(srcCanvas.height * scale);
+        const dx = Math.floor((size - nw) / 2);
+        const dy = Math.floor((size - nh) / 2);
+        lctx.drawImage(srcCanvas, 0, 0, srcCanvas.width, srcCanvas.height, dx, dy, nw, nh);
+
+        const imgData = lctx.getImageData(0, 0, size, size).data;
+        const floatData = new Float32Array(3 * size * size);
+        const plane = size * size;
+        for (let i = 0; i < plane; i++) {
+          floatData[i] = imgData[i * 4] / 255.0;
+          floatData[plane + i] = imgData[i * 4 + 1] / 255.0;
+          floatData[2 * plane + i] = imgData[i * 4 + 2] / 255.0;
+        }
+        const tensor = new ort.Tensor('float32', floatData, [1, 3, size, size]);
+        const inputName = cachedOnnxSession.inputNames[0] || 'images';
+        const results = await cachedOnnxSession.run({ [inputName]: tensor });
+        const out = results[cachedOnnxSession.outputNames[0]];
+        const dims = out.dims;
+        const data = out.data;
+
+        let numAttrs, numBoxes, transposed = false;
+        if (dims.length === 3 && dims[1] < dims[2]) {
+          numAttrs = dims[1]; numBoxes = dims[2]; transposed = false;
+        } else {
+          numBoxes = dims[1]; numAttrs = dims[2]; transposed = true;
+        }
+        const nc = numAttrs - 4;
+        const labels = nc === 42 ? YOLO_42_LABELS : (nc === 38 ? YOLO_38_LABELS : YOLO_34_LABELS);
+        const dets = [];
+        for (let i = 0; i < numBoxes; i++) {
+          let bestC = -1, bestS = 0.30;
+          for (let c = 0; c < nc; c++) {
+            const s = transposed ? data[i * numAttrs + 4 + c] : data[(4 + c) * numBoxes + i];
+            if (s > bestS) { bestS = s; bestC = c; }
+          }
+          if (bestC >= 0 && labels[bestC]) {
+            const cx = transposed ? data[i * numAttrs + 0] : data[0 * numBoxes + i];
+            const cy = transposed ? data[i * numAttrs + 1] : data[1 * numBoxes + i];
+            const w  = transposed ? data[i * numAttrs + 2] : data[2 * numBoxes + i];
+            const h  = transposed ? data[i * numAttrs + 3] : data[3 * numBoxes + i];
+            dets.push({ cx, cy, x1: cx - w/2, y1: cy - h/2, x2: cx + w/2, y2: cy + h/2, score: bestS, code: labels[bestC] });
+          }
+        }
+        dets.sort((a, b) => b.score - a.score);
+        const kept = [];
+        for (const d of dets) {
+          if (kept.every(k => boxIoU(k, d) < 0.45)) kept.push(d);
+        }
+        kept.sort((a, b) => a.cx - b.cx);
+        const tiles = [], flowers = [];
+        kept.forEach(d => {
+          if (d.code.startsWith('f')) { if (flowers.length < 8) flowers.push(d.code); }
+          else if (tiles.length < 14) tiles.push(d.code);
+        });
+        return { tiles, flowers, nc };
+      }
+
+      async function runAiFlowerOnly(base64, mime, signal) {
+        const apiKey = (state.config.apiKey || '').trim();
+        if (!apiKey) return null;
+        const model = (state.config.aiModel || 'openrouter/free').trim();
+        const flowerPrompt = `Ignore standard tiles (萬筒索東南西北中發白). List ONLY visible flower/season tiles as JSON: {"flowers":["f1"]}.
+Codes: f1-f4 (blue Arabic 1-4), f5-f8 (red Chinese 一-四). Return {"flowers":[]} if none.`;
+        const payload = {
+          model,
+          temperature: 0,
+          max_tokens: 120,
+          response_format: { type: 'json_object' },
+          messages: [{ role: 'user', content: [{ type: 'text', text: flowerPrompt }, { type: 'image_url', image_url: { url: `data:${mime};base64,${base64}` } }] }]
+        };
+        payload.reasoning = { effort: 'none', exclude: true };
+        let resp = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+          method: 'POST', signal,
+          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}`, 'X-Title': 'HK Mahjong Scorer' },
+          body: JSON.stringify(payload)
+        });
+        let data = await resp.json();
+        if (!resp.ok && resp.status === 400 && /response_format|json_object/i.test(data?.error?.message || '')) {
+          delete payload.response_format;
+          resp = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+            method: 'POST', signal,
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}`, 'X-Title': 'HK Mahjong Scorer' },
+            body: JSON.stringify(payload)
+          });
+          data = await resp.json();
+        }
+        if (!resp.ok) return null;
+        recordAiUsage();
+        const txt = data?.choices?.[0]?.message?.content || '';
+        const codes = txt.toLowerCase().match(/\bf[1-8]\b/g) || [];
+        return codes.slice(0, 8);
+      }
+
+      async function runAiTileRecognition(base64, mime, srcCanvas) {
         const apiKey = (state.config.apiKey || '').trim();
         const provider = state.config.aiProvider || 'openrouter';
-        if (!apiKey) {
-          showFlowAiBanner('amber', '未設定 API Key。請先喺「設定」貼上免費 OpenRouter API Key，或者直接喺下面點牌計番。');
+        if (provider === 'onnx_hybrid') {
+          if (activeAiAbort) activeAiAbort.abort();
+          activeAiAbort = new AbortController();
+          try {
+            const res = await runOnnxTileRecognition(srcCanvas);
+            flow.hand = res.tiles;
+            flow.flowers = res.flowers;
+            let note = `本地 ONNX 已抽出 ${flow.hand.length} 隻牌`;
+            if (state.config.onnxFlowerAi !== false && apiKey && flow.flowers.length === 0) {
+              showFlowAiBanner('blue', `${note}，正用 AI 補判花牌...`, true);
+              const aiFlowers = await runAiFlowerOnly(base64, mime, activeAiAbort.signal);
+              if (aiFlowers && aiFlowers.length > 0) {
+                flow.flowers = aiFlowers;
+                note += `＋ AI 補判 ${aiFlowers.length} 隻花`;
+              }
+            }
+            renderFlowTilesStep();
+            showFlowAiBanner('emerald', `${note}！如有微調可直接點牌。`, false);
+          } catch (err) {
+            const m = err?.message || '';
+            if (/404|fetch|Failed to fetch|NetworkError/i.test(m)) {
+              showFlowAiBanner('red', '搵唔到 mahjong.onnx 模型檔：請先將開源 .onnx 模型改名為 mahjong.onnx 並放上你嘅 GitHub 倉庫（或喺設定改用雲端 AI）。', false);
+            } else {
+              showFlowAiBanner('red', `本地 ONNX 識牌失敗：${m}`, false);
+            }
+          } finally {
+            activeAiAbort = null;
+          }
           return;
         }
-        showFlowAiBanner('blue', 'AI 正在辨識相片中嘅麻雀牌，請稍候約 3–6 秒...');
+        if (!apiKey) {
+          showFlowAiBanner('amber', '未設定 API Key。請先喺「設定」貼上免費 OpenRouter API Key，或者直接喺下面點牌計番。', false);
+          return;
+        }
 
-        const promptText = `You are a Hong Kong Mahjong tile recognition expert. Look carefully at all visible mahjong tiles in the winning hand in this photo.
-Return ONLY a valid JSON object with no markdown fences:
-{"tiles":["1m","2m",...],"flowers":["f1",...],"confidence_note":"short Cantonese note"}
-Codes: 1m-9m(萬), 1p-9p(筒), 1s-9s(索), 1z=東, 2z=南, 3z=西, 4z=北, 5z=中, 6z=發, 7z=白, f1-f8(春夏秋冬梅蘭菊竹).`;
+        if (activeAiAbort) activeAiAbort.abort();
+        activeAiAbort = new AbortController();
+        const timeoutMs = 20000;
+        const timeoutId = setTimeout(() => { if (activeAiAbort) activeAiAbort.abort('timeout'); }, timeoutMs);
+
+        let sec = 0;
+        stopAiTimer();
+        showFlowAiBanner('blue', 'AI 正在讀取裁切後嘅牌面（0 秒）...', true);
+        aiTimerInterval = setInterval(() => {
+          sec += 1;
+          document.getElementById('flowAiBannerText').textContent =
+            sec >= 10
+              ? `AI 正在讀取牌面（${sec} 秒）... 免費模型高峰期會較慢，可按「停止」改用手動點牌`
+              : `AI 正在讀取裁切後嘅牌面（${sec} 秒）...`;
+        }, 1000);
+
+        // Minimalist strict JSON prompt: AI ONLY outputs raw JSON tile codes, zero extra text!
+        const systemPrompt = 'You are a strict JSON tile-extractor. Output ONLY raw valid JSON matching {"tiles":[],"flowers":[]}. Never output markdown, code fences, explanations, or any text outside the JSON object.';
+        const promptText = `List every Hong Kong mahjong tile in this image from left to right as JSON: {"tiles":[],"flowers":[]}.
+Codes:
+- 萬: 1m-9m
+- 筒 (dots): 1p-9p
+- 索 (bamboo): 1s-9s
+- 番: 1z=東, 2z=南, 3z=西, 4z=北, 5z=中, 6z=發, 7z=白板(blue frame)
+- 花: f1-f4 (Arabic 1-4 春夏秋冬), f5-f8 (Chinese 一-四 梅蘭菊竹)
+Rules: Put each tile in tiles OR flowers (not both). Do not guess or auto-complete 1-9 sequences.`;
 
         try {
           let rawText = '';
           if (provider === 'gemini') {
             const model = (state.config.aiModel || 'gemini-2.5-flash').replace(/^google\//, '');
+            const generationConfig = {
+              temperature: 0,
+              maxOutputTokens: 500,
+              responseMimeType: 'application/json',
+              responseSchema: {
+                type: 'OBJECT',
+                properties: {
+                  tiles: { type: 'ARRAY', items: { type: 'STRING' } },
+                  flowers: { type: 'ARRAY', items: { type: 'STRING' } }
+                },
+                required: ['tiles', 'flowers']
+              }
+            };
+            if (model.includes('2.5')) generationConfig.thinkingConfig = { thinkingBudget: 0 };
             const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`, {
-              method: 'POST', headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ contents: [{ parts: [{ text: promptText }, { inline_data: { mime_type: mime, data: base64 } }] }], generationConfig: { temperature: 0.1, responseMimeType: 'application/json' } })
+              method: 'POST', signal: activeAiAbort.signal, headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                contents: [{ parts: [{ text: promptText }, { inline_data: { mime_type: mime, data: base64 } }] }],
+                generationConfig
+              })
             });
             const data = await resp.json();
             if (!resp.ok) throw new Error(data?.error?.message || `HTTP ${resp.status}`);
@@ -1975,39 +2505,79 @@ Codes: 1m-9m(萬), 1p-9p(筒), 1s-9s(索), 1z=東, 2z=南, 3z=西, 4z=北, 5z=�
             const model = (state.config.aiModel || 'openrouter/free').trim();
             const headers = { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` };
             if (provider === 'openrouter') headers['X-Title'] = 'HK Mahjong Scorer';
-            const resp = await fetch(endpoint, {
-              method: 'POST', headers,
-              body: JSON.stringify({
-                model, temperature: 0.1,
-                messages: [{ role: 'user', content: [{ type: 'text', text: promptText }, { type: 'image_url', image_url: { url: `data:${mime};base64,${base64}` } }] }]
-              })
-            });
+            const basePayload = {
+              model,
+              temperature: 0,
+              max_tokens: 500,
+              response_format: { type: 'json_object' },
+              messages: [
+                { role: 'system', content: systemPrompt },
+                { role: 'user', content: [{ type: 'text', text: promptText }, { type: 'image_url', image_url: { url: `data:${mime};base64,${base64}` } }] }
+              ]
+            };
+            if (provider === 'openrouter') basePayload.reasoning = { effort: 'none', exclude: true };
+            let resp = await fetch(endpoint, { method: 'POST', signal: activeAiAbort.signal, headers, body: JSON.stringify(basePayload) });
+            let data = await resp.json();
+            // Fallback if a specific free model rejects response_format
+            if (!resp.ok && resp.status === 400 && /response_format|json_object/i.test(data?.error?.message || data?.message || '')) {
+              delete basePayload.response_format;
+              resp = await fetch(endpoint, { method: 'POST', signal: activeAiAbort.signal, headers, body: JSON.stringify(basePayload) });
+              data = await resp.json();
+            }
+            // Fallback to openrouter/free if a specific :free model is unavailable or rate-limited
+            if (!resp.ok && provider === 'openrouter' && model !== 'openrouter/free' && (resp.status === 404 || resp.status === 429 || resp.status === 503)) {
+              basePayload.model = 'openrouter/free';
+              resp = await fetch(endpoint, { method: 'POST', signal: activeAiAbort.signal, headers, body: JSON.stringify(basePayload) });
+              data = await resp.json();
+            }
             if (provider === 'openrouter') {
               const rlRem = resp.headers.get('X-RateLimit-Remaining');
               const rlLim = resp.headers.get('X-RateLimit-Limit');
               if (rlRem !== null && !isNaN(Number(rlRem))) state.quota.rateLimitRemaining = Number(rlRem);
               if (rlLim !== null && !isNaN(Number(rlLim))) state.quota.rateLimitMax = Number(rlLim);
             }
-            const data = await resp.json();
-            if (!resp.ok) throw new Error(data?.error?.message || data?.message || `HTTP ${resp.status}`);
+            if (!resp.ok) {
+              recordAiUsage();
+              throw new Error(data?.error?.message || data?.message || `HTTP ${resp.status}`);
+            }
             recordAiUsage();
             rawText = data?.choices?.[0]?.message?.content || '';
           }
-          const match = rawText.match(/\{[\s\S]*\}/);
-          const parsed = JSON.parse((match ? match[0] : rawText).replace(/```json|```/gi, '').trim());
-          const validTiles = (Array.isArray(parsed.tiles) ? parsed.tiles : []).map(s => String(s).toLowerCase().trim()).filter(c => TILES[c] && !TILES[c].isFlower);
-          const validFlowers = (Array.isArray(parsed.flowers) ? parsed.flowers : []).map(s => String(s).toLowerCase().trim()).filter(c => TILES[c] && TILES[c].isFlower);
+          let rawTiles = [], rawFlowers = [];
+          try {
+            const match = rawText.match(/\{[\s\S]*\}/);
+            const parsed = JSON.parse((match ? match[0] : rawText).replace(/```json|```/gi, '').trim());
+            rawTiles = Array.isArray(parsed.tiles) ? parsed.tiles : [];
+            rawFlowers = Array.isArray(parsed.flowers) ? parsed.flowers : [];
+          } catch (_) {
+            // Fault-tolerant fallback: extract valid tile codes directly if JSON was truncated
+            const allCodes = rawText.toLowerCase().match(/\b([1-9][mps]|[1-7]z|f[1-8])\b/g) || [];
+            allCodes.forEach(c => {
+              if (c.startsWith('f')) rawFlowers.push(c);
+              else rawTiles.push(c);
+            });
+          }
+          const validTiles = rawTiles.map(s => String(s).toLowerCase().trim()).filter(c => TILES[c] && !TILES[c].isFlower);
+          const validFlowers = rawFlowers.map(s => String(s).toLowerCase().trim()).filter(c => TILES[c] && TILES[c].isFlower);
 
           if (validTiles.length === 0) {
-            showFlowAiBanner('red', '認唔到清晰牌面，請重影或者直接點下面嘅麻雀牌。');
+            showFlowAiBanner('red', '認唔到清晰牌面，請重影並框實啲副牌，或者直接點下面嘅麻雀牌。', false);
           } else {
             flow.hand = validTiles.slice(0, 14);
             flow.flowers = Array.from(new Set(validFlowers));
             renderFlowTilesStep();
-            showFlowAiBanner('emerald', `已辨識 ${flow.hand.length} 隻牌！如有認錯可以直接點牌微調。${parsed.confidence_note ? '（' + parsed.confidence_note + '）' : ''}`);
+            showFlowAiBanner('emerald', `已抽出 ${flow.hand.length} 隻牌（由程式自動計番）！如有認錯可以直接點牌微調。`, false);
           }
         } catch (err) {
-          showFlowAiBanner('red', `AI 識牌失敗：${err.message || '請檢查 API Key 或網絡'}。`);
+          if (err.name === 'AbortError' || err === 'timeout') {
+            showFlowAiBanner('amber', 'AI 回應逾時或已停止（免費模型高峰期較易塞車）。你可以重試，或者直接喺下面點牌計番。', false);
+          } else {
+            showFlowAiBanner('red', `AI 識牌失敗：${err.message || '請檢查 API Key 或網絡'}。`, false);
+          }
+        } finally {
+          clearTimeout(timeoutId);
+          stopAiTimer();
+          activeAiAbort = null;
         }
       }
 
@@ -2035,18 +2605,33 @@ Codes: 1m-9m(萬), 1p-9p(筒), 1s-9s(索), 1z=東, 2z=南, 3z=西, 4z=北, 5z=�
         const btn = document.getElementById('btnRefreshQuota');
         if (btn) btn.textContent = '查詢中...';
         try {
-          const resp = await fetch('https://openrouter.ai/api/v1/key', { headers: { 'Authorization': `Bearer ${apiKey}` } });
-          const json = await resp.json();
-          if (!resp.ok) throw new Error(json?.error?.message || `HTTP ${resp.status}`);
-          const d = json?.data || {};
+          const headers = { 'Authorization': `Bearer ${apiKey}` };
+          const [keyRes, credRes] = await Promise.allSettled([
+            fetch('https://openrouter.ai/api/v1/key', { headers }),
+            fetch('https://openrouter.ai/api/v1/credits', { headers })
+          ]);
+          if (keyRes.status !== 'fulfilled') throw new Error('網絡連線失敗');
+          const keyJson = await keyRes.value.json();
+          if (!keyRes.value.ok) throw new Error(keyJson?.error?.message || `HTTP ${keyRes.value.status}`);
+          const d = keyJson?.data || {};
           ensureQuotaDateCurrent();
           state.quota.isFreeTier = d.is_free_tier !== false;
           state.quota.dailyLimit = state.quota.isFreeTier ? 50 : 1000;
-          state.quota.creditRemaining = typeof d.limit_remaining === 'number' ? d.limit_remaining : null;
+          state.quota.usageDailyUsd = typeof d.usage_daily === 'number' ? d.usage_daily : 0;
+
+          let balanceUsd = typeof d.limit_remaining === 'number' ? d.limit_remaining : null;
+          if (credRes.status === 'fulfilled' && credRes.value.ok) {
+            const cJson = await credRes.value.json().catch(() => null);
+            const cd = cJson?.data;
+            if (cd && typeof cd.total_credits === 'number' && typeof cd.total_usage === 'number') {
+              balanceUsd = Math.max(0, cd.total_credits - cd.total_usage);
+            }
+          }
+          state.quota.creditRemaining = balanceUsd;
           state.quota.lastChecked = new Date().toLocaleTimeString('zh-HK', { hour: '2-digit', minute: '2-digit' });
           saveState();
           renderAiQuota();
-          if (notify) showToast('已更新 OpenRouter 額度');
+          if (notify) showToast('已實時更新 OpenRouter 帳戶狀態');
         } catch (err) {
           if (notify) showToast(`額度查詢失敗：${err.message || '請檢查 Key'}`);
         } finally {
@@ -2066,29 +2651,56 @@ Codes: 1m-9m(萬), 1p-9p(筒), 1s-9s(索), 1z=東, 2z=南, 3z=西, 4z=北, 5z=�
         const cred = document.getElementById('aiQuotaCreditText');
 
         if (provider === 'openrouter' && isFree) {
-          const lim = state.quota.rateLimitMax || state.quota.dailyLimit || 50;
-          const rem = state.quota.rateLimitRemaining !== null ? Math.max(0, state.quota.rateLimitRemaining) : Math.max(0, lim - (state.quota.usedToday || 0));
-          qText.textContent = `今日約剩 ${rem} / ${lim} 次`;
+          const lim = state.quota.dailyLimit || 50;
+          const used = state.quota.usedToday || 0;
+          const rem = Math.max(0, lim - used);
+          qText.textContent = `本機今日已用 ${used}／${lim} 次`;
           fill.style.width = `${Math.max(0, Math.min(100, Math.round((rem / lim) * 100)))}%`;
-          sub.firstElementChild.textContent = `免費模型・每日 08:00 重置${state.quota.lastChecked ? '・' + state.quota.lastChecked : ''}`;
-          cred.textContent = state.quota.creditRemaining !== null ? `餘額約 HK$${(state.quota.creditRemaining * 7.8).toFixed(1)}` : '';
+          sub.firstElementChild.textContent = `API 實時上限 ${lim} 次/日（08:00 重置）${state.quota.lastChecked ? '・' + state.quota.lastChecked : ''}`;
+          cred.textContent = state.quota.creditRemaining !== null ? `餘額 HK$${(state.quota.creditRemaining * 7.8).toFixed(2)}` : '';
         } else {
-          qText.textContent = state.quota.creditRemaining !== null ? `餘額約 HK$${(state.quota.creditRemaining * 7.8).toFixed(1)}` : `今日已用 ${state.quota.usedToday || 0} 次`;
+          const bal = state.quota.creditRemaining !== null ? `餘額 HK$${(state.quota.creditRemaining * 7.8).toFixed(2)}` : `今日已用 ${state.quota.usedToday || 0} 次`;
+          const spentToday = typeof state.quota.usageDailyUsd === 'number' && state.quota.usageDailyUsd > 0
+            ? `（今日已扣 HK$${(state.quota.usageDailyUsd * 7.8).toFixed(3)}）` : '';
+          qText.textContent = bal;
           fill.style.width = '100%';
-          sub.firstElementChild.textContent = provider === 'openrouter' ? 'OpenRouter 按量扣費' : '視乎所選 API 額度';
+          sub.firstElementChild.textContent = provider === 'openrouter'
+            ? `付費高精度模式${spentToday}${state.quota.lastChecked ? '・' + state.quota.lastChecked : ''}`
+            : '視乎所選 API 額度';
           cred.textContent = '';
         }
       }
 
       // ===================== PLAYER EDIT & SETTINGS MODALS =====================
       let editingSeatIndex = 0;
+      let startDealerChoice = 0;
+      function openStartSessionModal() {
+        startDealerChoice = 0;
+        for (let i = 0; i < 4; i++) {
+          document.getElementById('startName' + i).value = state.players[i].name;
+        }
+        renderStartDealerButtons();
+        document.getElementById('startSessionModal').classList.remove('hidden');
+      }
+      function renderStartDealerButtons() {
+        document.querySelectorAll('.start-dealer-btn').forEach(btn => {
+          const active = Number(btn.dataset.startDealer) === startDealerChoice;
+          btn.className = `start-dealer-btn w-full py-1 rounded-lg text-[10px] font-bold transition ${
+            active ? 'bg-amber-400 text-emerald-950 shadow-sm' : 'bg-white/15 text-emerald-100 hover:bg-white/25'
+          }`;
+          btn.textContent = active ? '✓ 開局莊家' : '設為莊家';
+        });
+      }
+
       function openPlayerEditModal(idx) {
+        if (!state.sessionStarted) {
+          openStartSessionModal();
+          return;
+        }
         editingSeatIndex = idx;
         document.getElementById('editSeatWindBadge').textContent = WIND_NAMES[idx];
-        const inp = document.getElementById('editSeatNameInput');
-        inp.value = state.players[idx].name;
+        document.getElementById('editSeatLockedName').textContent = state.players[idx].name;
         document.getElementById('playerEditModal').classList.remove('hidden');
-        setTimeout(() => { inp.focus(); inp.select(); }, 50);
       }
 
       let tempSettingsMode = state.config.mode;
@@ -2103,10 +2715,12 @@ Codes: 1m-9m(萬), 1p-9p(筒), 1s-9s(索), 1z=東, 2z=南, 3z=西, 4z=北, 5z=�
         document.getElementById('cfgPmzBase').value = String(c.pmzBase);
         document.getElementById('cfgPmzKong').value = String(c.pmzKong);
         document.getElementById('cfgPmzChong').value = c.pmzChong;
-        document.getElementById('cfgAiProvider').value = c.aiProvider || 'openrouter';
+        document.getElementById('cfgAiProvider').value = (c.aiProvider === 'onnx_hybrid' || c.aiProvider === 'openrouter') ? c.aiProvider : 'openrouter';
         document.getElementById('cfgApiKey').value = c.apiKey || '';
         document.getElementById('cfgAiModel').value = c.aiModel || 'openrouter/free';
         document.getElementById('cfgCustomUrl').value = c.customBaseUrl || '';
+        document.getElementById('cfgOnnxUrl').value = c.onnxModelUrl || './mahjong-small.onnx';
+        document.getElementById('cfgOnnxFlowerAi').checked = c.onnxFlowerAi !== false;
         updateSettingsModeUI();
         updateProviderUI(false);
         updateBasePreview();
@@ -2124,10 +2738,11 @@ Codes: 1m-9m(萬), 1p-9p(筒), 1s-9s(索), 1z=東, 2z=南, 3z=西, 4z=北, 5z=�
       }
       function updateProviderUI(resetModel) {
         const prov = document.getElementById('cfgAiProvider').value;
+        document.getElementById('cfgOnnxWrap').classList.toggle('hidden', prov !== 'onnx_hybrid');
         document.getElementById('cfgCustomUrlWrap').classList.toggle('hidden', prov !== 'custom');
         const link = document.getElementById('cfgApiHelpLink');
         const inp = document.getElementById('cfgAiModel');
-        if (prov === 'openrouter') {
+        if (prov === 'openrouter' || prov === 'onnx_hybrid') {
           link.href = 'https://openrouter.ai/keys'; link.textContent = '前往 OpenRouter 拎 Key ↗';
           if (resetModel) inp.value = 'openrouter/free';
         } else if (prov === 'custom') {
@@ -2137,6 +2752,8 @@ Codes: 1m-9m(萬), 1p-9p(筒), 1s-9s(索), 1z=東, 2z=南, 3z=西, 4z=北, 5z=�
           link.href = 'https://aistudio.google.com/apikey'; link.textContent = 'Google AI Studio ↗';
           if (resetModel) inp.value = 'gemini-2.5-flash';
         }
+        if (typeof syncAiTierUi === 'function') syncAiTierUi();
+        if (typeof syncOnnxPickUi === 'function') syncOnnxPickUi();
       }
       function updateBasePreview() {
         const b = Number(document.getElementById('cfgBaseUnit').value) || 2;
@@ -2184,6 +2801,17 @@ Codes: 1m-9m(萬), 1p-9p(筒), 1s-9s(索), 1z=東, 2z=南, 3z=西, 4z=北, 5z=�
       });
 
       document.getElementById('btnTableNextDealer').addEventListener('click', () => advanceDealer(true));
+      document.getElementById('btnOpenStartSessionHome').addEventListener('click', () => {
+        if (state.history.length > 0) {
+          document.getElementById('confirmTitle').textContent = '先結算封存目前組局？';
+          document.getElementById('confirmBody').textContent = `目前組局已有 ${state.history.length} 局紀錄。按確認會先結算並封存到「紀錄」頁，再開啟新組局讓你重新填寫玩家姓名。`;
+          pendingConfirmAction = archiveCurrentSession;
+          document.getElementById('confirmModal').classList.remove('hidden');
+        } else {
+          openStartSessionModal();
+        }
+      });
+
       document.getElementById('btnResetTableMoney').addEventListener('click', () => {
         state.tableRoundDeltas = [0, 0, 0, 0];
         state.tableRoundSummary = '';
@@ -2198,6 +2826,8 @@ Codes: 1m-9m(萬), 1p-9p(筒), 1s-9s(索), 1z=東, 2z=南, 3z=西, 4z=北, 5z=�
       // Scoreboard settlement & archive
       document.getElementById('btnSettleArchiveSession').addEventListener('click', () => {
         if (state.history.length === 0) { showToast('本組局暫時未有牌局紀錄'); return; }
+        document.getElementById('confirmTitle').textContent = '確認結算此組局？';
+        document.getElementById('confirmBody').textContent = '呢一組局嘅所有牌局、玩家名字同盈虧會完整封存到「紀錄」頁面，記分板將會清零準備下一組局。';
         pendingConfirmAction = archiveCurrentSession;
         document.getElementById('confirmModal').classList.remove('hidden');
       });
@@ -2241,6 +2871,13 @@ Codes: 1m-9m(萬), 1p-9p(筒), 1s-9s(索), 1z=東, 2z=南, 3z=西, 4z=北, 5z=�
       });
       document.getElementById('btnRetakePhoto').addEventListener('click', () => document.getElementById('directCameraInput').click());
       document.getElementById('btnPickGallery').addEventListener('click', () => document.getElementById('directGalleryInput').click());
+      document.getElementById('btnCropRotate').addEventListener('click', rotateCropImage90);
+      document.getElementById('btnCropPresetRow').addEventListener('click', () => { cropRect = { x: 0.04, y: 0.28, w: 0.92, h: 0.40 }; applyCropBoxCss(); });
+      document.getElementById('btnCropPresetCol').addEventListener('click', () => { cropRect = { x: 0.35, y: 0.04, w: 0.30, h: 0.92 }; applyCropBoxCss(); });
+      document.getElementById('btnCropPresetFull').addEventListener('click', () => { cropRect = { x: 0.0, y: 0.0, w: 1.0, h: 1.0 }; applyCropBoxCss(); });
+      document.getElementById('btnCropPickAnother').addEventListener('click', () => document.getElementById('directCameraInput').click());
+      document.getElementById('btnConfirmCropAndRun').addEventListener('click', confirmCropAndAnalyze);
+      document.getElementById('btnCancelAiReq').addEventListener('click', () => { if (activeAiAbort) activeAiAbort.abort(); });
       document.getElementById('btnRefreshQuota').addEventListener('click', () => fetchOpenRouterQuota(true));
 
       // Fan Calc controls
@@ -2342,20 +2979,34 @@ Codes: 1m-9m(萬), 1p-9p(筒), 1s-9s(索), 1z=東, 2z=南, 3z=西, 4z=北, 5z=�
         document.getElementById('scoreFlowModal').classList.add('hidden');
       });
 
+      // Start Session Modal Listeners
+      document.querySelectorAll('.start-dealer-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          startDealerChoice = Number(btn.dataset.startDealer);
+          renderStartDealerButtons();
+        });
+      });
+      document.getElementById('btnCloseStartSession').addEventListener('click', () => {
+        document.getElementById('startSessionModal').classList.add('hidden');
+      });
+      document.getElementById('btnConfirmStartSession').addEventListener('click', () => {
+        for (let i = 0; i < 4; i++) {
+          const val = document.getElementById('startName' + i).value.trim();
+          state.players[i].name = val || ('玩家' + (i + 1));
+        }
+        state.dealerIndex = startDealerChoice;
+        state.roundWind = 0;
+        state.sessionStarted = true;
+        state.currentSessionDate = todayDateStr();
+        saveState();
+        document.getElementById('startSessionModal').classList.add('hidden');
+        renderAll();
+        showToast('新組局已開始！');
+      });
+
       // Player Edit Modal
       document.getElementById('btnClosePlayerEdit').addEventListener('click', () => document.getElementById('playerEditModal').classList.add('hidden'));
       document.getElementById('btnCancelPlayerEdit').addEventListener('click', () => document.getElementById('playerEditModal').classList.add('hidden'));
-      const savePlayerName = () => {
-        const nm = document.getElementById('editSeatNameInput').value.trim();
-        if (!nm) { showToast('請輸入玩家名稱'); return; }
-        state.players[editingSeatIndex].name = nm;
-        saveState();
-        document.getElementById('playerEditModal').classList.add('hidden');
-        renderAll();
-        showToast(`已改名為「${nm}」`);
-      };
-      document.getElementById('btnSavePlayerEdit').addEventListener('click', savePlayerName);
-      document.getElementById('editSeatNameInput').addEventListener('keydown', e => { if (e.key === 'Enter') savePlayerName(); });
       document.getElementById('btnSetAsDealer').addEventListener('click', () => {
         state.dealerIndex = editingSeatIndex; saveState();
         document.getElementById('playerEditModal').classList.add('hidden');
@@ -2391,6 +3042,8 @@ Codes: 1m-9m(萬), 1p-9p(筒), 1s-9s(索), 1z=東, 2z=南, 3z=西, 4z=北, 5z=�
         state.config.apiKey = document.getElementById('cfgApiKey').value.trim();
         state.config.aiModel = document.getElementById('cfgAiModel').value.trim() || 'openrouter/free';
         state.config.customBaseUrl = document.getElementById('cfgCustomUrl').value.trim();
+        state.config.onnxModelUrl = document.getElementById('cfgOnnxUrl').value.trim() || './mahjong-small.onnx';
+        state.config.onnxFlowerAi = document.getElementById('cfgOnnxFlowerAi').checked;
         saveState();
         document.getElementById('settingsModal').classList.add('hidden');
         renderAll();
@@ -2398,8 +3051,73 @@ Codes: 1m-9m(萬), 1p-9p(筒), 1s-9s(索), 1z=東, 2z=南, 3z=西, 4z=北, 5z=�
         showToast('設定已儲存');
       });
 
+      document.getElementById('btnEditToScore').addEventListener('click', () => {
+        document.getElementById('playerEditModal').classList.add('hidden');
+        openScoreFlowModal(editingSeatIndex);
+      });
+
+      // Prevent iOS Safari double-tap zoom & pinch/gesture zoom during rapid tapping
+      document.addEventListener('dblclick', e => {
+        if (!['INPUT', 'TEXTAREA'].includes(e.target.tagName)) e.preventDefault();
+      }, { passive: false });
+      document.addEventListener('gesturestart', e => e.preventDefault());
+      document.addEventListener('gesturechange', e => e.preventDefault());
+      document.addEventListener('gestureend', e => e.preventDefault());
+      function syncAiTierUi(forceTier) {
+        const val = (document.getElementById('cfgAiModel').value || '').trim();
+        const isFree = forceTier ? forceTier === 'free' : (val === 'openrouter/free' || val.endsWith(':free') || !val);
+        document.getElementById('aiTierFreeBox').classList.toggle('hidden', !isFree);
+        document.getElementById('aiTierPaidBox').classList.toggle('hidden', isFree);
+        document.getElementById('btnAiTierFree').className = `py-1.5 px-2 rounded-lg border text-xs font-bold transition ${
+          isFree ? 'bg-blue-700 text-white border-blue-700' : 'bg-white text-blue-900 border-blue-200'
+        }`;
+        document.getElementById('btnAiTierPaid').className = `py-1.5 px-2 rounded-lg border text-xs font-bold transition ${
+          !isFree ? 'bg-amber-600 text-white border-amber-600' : 'bg-white text-amber-900 border-amber-200'
+        }`;
+      }
+      document.getElementById('btnAiTierFree').addEventListener('click', () => {
+        const cur = (document.getElementById('cfgAiModel').value || '').trim();
+        if (!(cur === 'openrouter/free' || cur.endsWith(':free'))) {
+          document.getElementById('cfgAiModel').value = 'google/gemma-4-31b-it:free';
+        }
+        syncAiTierUi('free');
+      });
+      document.getElementById('btnAiTierPaid').addEventListener('click', () => {
+        const cur = (document.getElementById('cfgAiModel').value || '').trim();
+        if (cur === 'openrouter/free' || cur.endsWith(':free') || !cur) {
+          document.getElementById('cfgAiModel').value = 'qwen/qwen3-vl-235b-a22b-instruct';
+        }
+        syncAiTierUi('paid');
+      });
+      document.getElementById('cfgAiModel').addEventListener('input', () => syncAiTierUi());
+      function syncOnnxPickUi() {
+        const cur = (document.getElementById('cfgOnnxUrl').value || '').trim();
+        document.querySelectorAll('.pick-onnx-btn').forEach(btn => {
+          const active = cur === btn.dataset.onnxPath;
+          btn.className = `pick-onnx-btn text-xs font-bold py-1.5 rounded-lg border transition ${
+            active ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-white border-emerald-200 text-emerald-900 hover:bg-emerald-100'
+          }`;
+        });
+      }
+      document.getElementById('cfgOnnxUrl').addEventListener('input', syncOnnxPickUi);
+      document.querySelectorAll('.pick-onnx-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('cfgOnnxUrl').value = btn.dataset.onnxPath;
+          syncOnnxPickUi();
+        });
+      });
+      document.querySelectorAll('.pick-model-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('cfgAiModel').value = btn.dataset.pickModel;
+          syncAiTierUi();
+        });
+      });
+
       // Init
       renderAll();
+      if (!state.sessionStarted) {
+        openStartSessionModal();
+      }
       if (state.config.aiProvider === 'openrouter' && state.config.apiKey) fetchOpenRouterQuota(false);
     })();
   </script>
