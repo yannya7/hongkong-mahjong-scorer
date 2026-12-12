@@ -175,7 +175,7 @@
             <div id="tableRoundPayoutBox" class="rounded-xl bg-black/25 border border-white/10 px-3 py-2 flex items-center justify-between gap-2">
               <div class="min-w-0">
                 <div class="text-[10px] text-amber-300 font-bold uppercase tracking-wider">本局過數</div>
-                <div id="tableRoundPayoutText" class="text-xs text-white font-semibold truncate">長按贏家計分，即時顯示邊個俾幾多錢</div>
+                <div id="tableRoundPayoutText" class="text-xs text-white font-semibold truncate">長按勝家即可計分並顯示結算金額</div>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
                 <button id="btnResetTableMoney" type="button" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-amber-200 border border-white/20 transition">
@@ -205,7 +205,7 @@
         </div>
         <div id="homeWildcardControls" class="flex items-center gap-1.5 shrink-0">
           <button id="btnOpenHomeWildcardPicker" type="button" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-purple-100 hover:bg-purple-200 text-purple-900 border border-purple-300 transition whitespace-nowrap">
-            點圖揀牌
+            點擊選牌
           </button>
           <button id="btnHomeRandomWildcard" type="button" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-purple-700 hover:bg-purple-800 text-white transition whitespace-nowrap">
             隨機換牌
@@ -268,7 +268,7 @@
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <div>
             <h2 class="text-base font-bold text-gray-900">香港麻雀番種圖鑑</h2>
-            <p class="text-xs text-gray-500">各款食糊牌組圖示同對應番數（可疊加計算至封頂）</p>
+            <p class="text-xs text-gray-500">各牌型圖示與對應番數（可疊加至封頂）</p>
           </div>
           <span id="guideCapBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">目前 8 番封頂</span>
         </div>
@@ -287,8 +287,8 @@
     <section id="view-history" class="hidden space-y-4 animate-in">
       <div class="flex items-center justify-between px-1">
         <div>
-          <h2 class="text-sm font-bold text-gray-900">組局紀錄（按一下查看該組局所有牌局）</h2>
-          <p class="text-[11px] text-gray-500">每次喺記分板按「結算並封存此組局」會存成一條完整組局紀錄</p>
+          <h2 class="text-sm font-bold text-gray-900">組局紀錄（點擊查看明細）</h2>
+          <p class="text-[11px] text-gray-500">於記分板按「結算並封存此組局」即可保存紀錄</p>
         </div>
         <span class="text-xs text-gray-500 shrink-0" id="sessionCountLabel">0 個組局</span>
       </div>
@@ -306,7 +306,7 @@
             <i data-lucide="arrow-left" class="w-4 h-4"></i>
           </button>
           <div class="min-w-0">
-            <div class="text-[11px] text-emerald-200 font-medium" id="scoreFlowSubtitle">請揀選計分方式</div>
+            <div class="text-[11px] text-emerald-200 font-medium" id="scoreFlowSubtitle">請選擇計分方式</div>
             <h3 id="scoreFlowTitle" class="text-base font-extrabold truncate">阿東（東位）食糊計分</h3>
           </div>
         </div>
@@ -327,7 +327,7 @@
               </div>
               <div class="min-w-0 flex-1">
                 <div class="text-sm font-extrabold text-emerald-950" id="menuFanTitle">直接入番數（計番機）</div>
-                <div class="text-xs text-emerald-800/80 mt-0.5" id="menuFanDesc">點選常見番種自動加總，或直接加減番數計錢</div>
+                <div class="text-xs text-emerald-800/80 mt-0.5" id="menuFanDesc">勾選番種自動加總，或直接加減番數</div>
               </div>
               <i data-lucide="chevron-right" class="w-4 h-4 text-emerald-700 shrink-0"></i>
             </button>
@@ -338,7 +338,7 @@
               </div>
               <div class="min-w-0 flex-1">
                 <div class="text-sm font-extrabold text-amber-950">直接入牌組</div>
-                <div class="text-xs text-amber-900/80 mt-0.5">點選 14 隻麻雀牌，自動核對食糊牌型同計番</div>
+                <div class="text-xs text-amber-900/80 mt-0.5">選取 14 張牌，自動核對牌型並計番</div>
               </div>
               <i data-lucide="chevron-right" class="w-4 h-4 text-amber-700 shrink-0"></i>
             </button>
@@ -349,7 +349,7 @@
               </div>
               <div class="min-w-0 flex-1">
                 <div class="text-sm font-extrabold text-blue-950">影相 AI 識牌</div>
-                <div class="text-xs text-blue-900/80 mt-0.5">一按即開相機影低副牌，自動辨識牌組、番數同金額</div>
+                <div class="text-xs text-blue-900/80 mt-0.5">拍攝牌組，自動識別牌型與番數</div>
               </div>
               <i data-lucide="chevron-right" class="w-4 h-4 text-blue-700 shrink-0"></i>
             </button>
@@ -403,7 +403,7 @@
               <button type="button" data-fan-wintype="bao" class="fan-wintype-btn py-2 rounded-xl border text-xs font-bold transition">包自摸</button>
             </div>
             <div id="fanLoserWrap" class="hidden space-y-1">
-              <label class="block text-[11px] font-bold text-gray-600" id="fanLoserLabel">邊個出銃？</label>
+              <label class="block text-[11px] font-bold text-gray-600" id="fanLoserLabel">出銃者</label>
               <div id="fanLoserGrid" class="grid grid-cols-3 gap-2"></div>
             </div>
           </div>
@@ -444,7 +444,7 @@
             <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 space-y-2">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold text-amber-950">跑馬仔即時記槓錢</span>
-                <span class="text-[10px] text-amber-800">流局唔退</span>
+                <span class="text-[10px] text-amber-800">流局不退</span>
               </div>
               <div class="grid grid-cols-3 gap-1.5">
                 <button id="btnFlowMingKong" type="button" class="py-2 px-1.5 rounded-lg bg-white border border-amber-300 text-amber-950 text-[11px] font-bold hover:bg-amber-100 transition leading-tight">+ 大明槓<br><span class="text-[10px] font-normal text-amber-800">打出者 1.5底</span></button>
@@ -475,7 +475,7 @@
         <!-- STEP C: LOCAL PHOTO CROPPER -->
         <div id="flowStepCrop" class="hidden space-y-3">
           <div class="rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-950 font-medium">
-            拖動黃框框選牌組（如牌面打直，先按「旋轉 90° ↻」）
+            拖動黃框框選牌組（直向請先旋轉 90°）
           </div>
 
           <div id="cropStage" class="relative w-full bg-gray-900 rounded-xl overflow-hidden select-none touch-none flex items-center justify-center">
@@ -529,7 +529,7 @@
               </div>
             </div>
             <div id="handTray" class="min-h-[60px] p-2 rounded-xl bg-emerald-950/[0.04] border border-dashed border-emerald-900/20 flex flex-wrap gap-1 items-center">
-              <span class="text-xs text-gray-400 w-full text-center py-2">喺下面點選 14 隻麻雀牌（有槓可加至 15–18 隻）</span>
+              <span class="text-xs text-gray-400 w-full text-center py-2">請於下方選取 14 張牌（含槓牌最多 18 張）</span>
             </div>
             <div id="flowerTrayWrap" class="flex items-center gap-1.5 flex-wrap">
               <span class="text-[11px] font-bold text-amber-800 shrink-0">花牌：</span>
@@ -553,7 +553,7 @@
               </div>
             </div>
             <div id="tileWildcardBanner" class="hidden text-[11px] font-bold text-purple-900 bg-purple-50 border border-purple-200 rounded-lg px-2.5 py-1.5"></div>
-            <div id="tilePickerContainer" class="space-y-2"></div>
+            <div id="tilePickerContainer" class="space-y-3"></div>
           </div>
 
           <!-- Win Context -->
@@ -605,7 +605,7 @@
               </div>
             </div>
             <div id="calcBreakdownList" class="p-3 bg-white text-xs text-gray-500">
-              揀齊 14 隻牌後會自動列出番種同每人過數金額。
+              選滿 14 張牌後自動計算番數與結算金額。
             </div>
           </div>
 
@@ -625,7 +625,7 @@
           <div class="w-8 h-8 rounded-xl mahjong-felt text-white flex items-center justify-center text-base shadow-sm">🀄</div>
           <div>
             <h3 class="text-base font-extrabold text-gray-900">開始新組局</h3>
-            <p class="text-[11px] text-gray-500">按麻雀枱方位填寫四位玩家姓名，並揀選開局莊家</p>
+            <p class="text-[11px] text-gray-500">依方位填寫四位玩家姓名並選擇開局莊家</p>
           </div>
         </div>
         <button id="btnCloseStartSession" type="button" class="p-1.5 rounded-lg hover:bg-gray-100 text-gray-400">
@@ -706,7 +706,7 @@
           <button id="btnSetAsDealer" type="button" class="py-2.5 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold transition">設為現任莊家</button>
           <button id="btnJumpFullSettings" type="button" class="py-2.5 px-3 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold transition">更多規則設定 ⚙</button>
         </div>
-        <button id="btnEditToScore" type="button" class="w-full py-2.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition">呢位玩家食糊・直接去計分 →</button>
+        <button id="btnEditToScore" type="button" class="w-full py-2.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition">此玩家勝出・前往計分 →</button>
       </div>
       <div class="flex justify-end pt-1">
         <button id="btnCancelPlayerEdit" type="button" class="px-5 py-2 rounded-xl text-xs font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 transition">關閉</button>
@@ -776,22 +776,22 @@
               </select>
             </div>
             <div>
-              <label class="block text-xs font-medium text-gray-600 mb-1">出銃制度</label>
+              <label class="block text-xs font-medium text-gray-600 mb-1">出銃方式</label>
               <select id="cfgChongRule" class="w-full rounded-lg border border-gray-300 bg-white px-2.5 py-2 text-xs font-semibold">
-                <option value="full">全銃（出銃者全包）</option>
-                <option value="half">半銃（出銃半、閒家各四分一）</option>
+                <option value="full">全銃（出銃者全付）</option>
+                <option value="half">半銃（出銃者半付，其餘各四分之一）</option>
               </select>
             </div>
             <div class="col-span-2">
               <label class="block text-xs font-medium text-gray-600 mb-1">做莊／過莊規則</label>
               <select id="cfgHkDealerRule" class="w-full rounded-lg border border-gray-300 bg-white px-2.5 py-2 text-xs font-semibold">
-                <option value="traditional">傳統輪莊（莊家贏連莊，否則順時針過下家）</option>
-                <option value="winner">勝者作莊（邊個食糊做下一局莊）</option>
+                <option value="traditional">傳統輪莊（莊家勝出連莊，否則順時針輪換）</option>
+                <option value="winner">勝者作莊（勝家擔任下局莊家）</option>
               </select>
             </div>
           </div>
           <div>
-            <label class="block text-xs font-medium text-gray-600 mb-1">0 番出銃金額（港幣 HK$，辣辣上每加 1 番 ×2）</label>
+            <label class="block text-xs font-medium text-gray-600 mb-1">0 番底注（HK$，每加 1 番 ×2）</label>
             <div class="flex items-center gap-2">
               <span class="text-gray-500 font-bold text-xs">HK$</span>
               <input id="cfgBaseUnit" type="number" min="0.5" step="0.5" class="w-28 rounded-lg border border-gray-300 bg-white px-2.5 py-1.5 text-sm font-bold" />
@@ -808,10 +808,10 @@
               <input id="cfgPmzBase" type="number" min="1" step="1" class="w-full rounded-lg border border-amber-300 bg-white px-2.5 py-1.5 text-sm font-bold" />
             </div>
             <div>
-              <label class="block text-xs font-medium text-gray-700 mb-1">出銃計法</label>
+              <label class="block text-xs font-medium text-gray-700 mb-1">出銃計算</label>
               <select id="cfgPmzChong" class="w-full rounded-lg border border-amber-300 bg-white px-2.5 py-2 text-xs font-semibold">
                 <option value="single">出銃者單付一底（×1）</option>
-                <option value="pack">出銃者包三家（×3）</option>
+                <option value="pack">出銃者全包三家（×3）</option>
               </select>
             </div>
           </div>
@@ -868,7 +868,7 @@
               <label class="block text-xs font-medium text-gray-700 mb-1">齊 4 隻萬能牌</label>
               <select id="cfgWildcardFourAuto" class="w-full rounded-lg border border-purple-300 bg-white px-2.5 py-2 text-xs font-semibold">
                 <option value="yes">四鬼直接食糊</option>
-                <option value="no">需正常砌牌食糊</option>
+                <option value="no">須正常組牌</option>
               </select>
             </div>
           </div>
@@ -876,76 +876,41 @@
 
         <!-- AI Vision API Settings -->
         <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <label class="text-xs font-bold text-blue-950">AI 影相識牌 API 設定</label>
-            <span class="text-[11px] text-blue-700">只需貼一次，本機自動記住</span>
-          </div>
+          <label class="block text-xs font-bold text-blue-950">拍照識別設定</label>
           <div>
-            <label class="block text-[11px] font-semibold text-blue-900 mb-1">服務供應商</label>
+            <label class="block text-[11px] font-semibold text-blue-900 mb-1">識別方式</label>
             <select id="cfgAiProvider" class="w-full rounded-lg border border-blue-300 bg-white px-2.5 py-2 text-xs font-semibold text-blue-950">
-              <option value="onnx_hybrid">ONNX 本地模型（免費極準＋可選 AI 補花）</option>
-              <option value="openrouter">AI 雲端識牌（OpenRouter）</option>
+              <option value="onnx_hybrid">ONNX</option>
+              <option value="ai">AI</option>
             </select>
-          </div>
-          <div>
-            <label class="block text-[11px] font-semibold text-blue-900 mb-1">API Key</label>
-            <input id="cfgApiKey" type="password" placeholder="貼上 API Key（如 sk-or-...）" class="w-full rounded-lg border border-blue-300 bg-white px-3 py-2 text-xs font-mono" />
           </div>
           <div id="cfgOnnxWrap" class="hidden space-y-2 p-2.5 rounded-lg bg-emerald-50 border border-emerald-200">
             <div>
-              <label class="block text-[11px] font-semibold text-emerald-900 mb-1">ONNX 模型路徑 / URL（預設 Medium）</label>
+              <label class="block text-[11px] font-semibold text-emerald-900 mb-1">ONNX 模型路徑</label>
               <input id="cfgOnnxUrl" type="text" placeholder="./mahjong-medium.onnx" class="w-full rounded-lg border border-emerald-300 bg-white px-2.5 py-1.5 text-sm font-mono text-emerald-950" />
             </div>
             <label class="flex items-center gap-2 text-xs font-semibold text-emerald-950 cursor-pointer">
               <input id="cfgOnnxFlowerAi" type="checkbox" class="w-4 h-4 accent-emerald-700 rounded" />
-              <span>花牌交由 OpenRouter AI 補判（需填下方 API Key）</span>
+              <span>花牌由 AI 輔助識別</span>
             </label>
           </div>
-          <div id="cfgCustomUrlWrap" class="hidden">
-            <label class="block text-[11px] font-semibold text-blue-900 mb-1">API Endpoint URL</label>
-            <input id="cfgCustomUrl" type="url" placeholder="https://dashscope-intl.aliyuncs.com/compatible-mode/v1/chat/completions" class="w-full rounded-lg border border-blue-300 bg-white px-3 py-1.5 text-xs font-mono" />
+          <div>
+            <label class="block text-[11px] font-semibold text-blue-900 mb-1">API 金鑰</label>
+            <input id="cfgApiKey" type="password" placeholder="請輸入 API Key" class="w-full rounded-lg border border-blue-300 bg-white px-3 py-2 text-xs font-mono" />
           </div>
-          <div class="space-y-2">
-            <div>
-              <label class="block text-[11px] font-semibold text-blue-900 mb-1">識牌模式（免費 / 付費高精度）</label>
-              <div class="grid grid-cols-2 gap-1.5">
-                <button id="btnAiTierFree" type="button" class="py-1.5 px-2 rounded-lg border text-xs font-bold transition">免費模式（HK$0）</button>
-                <button id="btnAiTierPaid" type="button" class="py-1.5 px-2 rounded-lg border text-xs font-bold transition">付費高精度（約HK$0.003/張）</button>
-              </div>
-            </div>
-
-            <div id="aiTierFreeBox" class="space-y-1.5">
-              <div class="flex flex-wrap gap-1.5">
-                <button type="button" data-pick-model="google/gemma-4-31b-it:free" class="pick-model-btn text-[11px] px-2 py-1 rounded-md bg-white border border-blue-200 text-blue-900 hover:bg-blue-100 font-medium">Gemma 4 31B（免費）</button>
-                <button type="button" data-pick-model="qwen/qwen2.5-vl-72b-instruct:free" class="pick-model-btn text-[11px] px-2 py-1 rounded-md bg-white border border-blue-200 text-blue-900 hover:bg-blue-100 font-medium">Qwen 2.5 VL（免費）</button>
-                <button type="button" data-pick-model="openrouter/free" class="pick-model-btn text-[11px] px-2 py-1 rounded-md bg-white border border-blue-200 text-blue-900 hover:bg-blue-100 font-medium">自動免費路由</button>
-              </div>
-            </div>
-
-            <div id="aiTierPaidBox" class="hidden space-y-1.5">
-              <div class="flex flex-wrap gap-1.5">
-                <button type="button" data-pick-model="qwen/qwen3-vl-235b-a22b-instruct" class="pick-model-btn text-[11px] px-2 py-1 rounded-md bg-white border border-amber-300 text-amber-950 hover:bg-amber-50 font-medium">Qwen3 VL 235B（~HK$0.003/張・香港可用）</button>
-                <button type="button" data-pick-model="qwen/qwen2.5-vl-72b-instruct" class="pick-model-btn text-[11px] px-2 py-1 rounded-md bg-white border border-amber-300 text-amber-950 hover:bg-amber-50 font-medium">Qwen2.5 VL 72B（~HK$0.007/張・香港可用）</button>
-                <button type="button" data-pick-model="meta-llama/llama-4-maverick" class="pick-model-btn text-[11px] px-2 py-1 rounded-md bg-white border border-amber-300 text-amber-950 hover:bg-amber-50 font-medium">Llama 4 Maverick（~HK$0.004/張・香港可用）</button>
-              </div>
-            </div>
-
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              <div class="flex-1 min-w-[180px]">
-                <label class="block text-[11px] font-semibold text-blue-900 mb-1">視覺模型名稱</label>
-                <input id="cfgAiModel" type="text" list="aiModelSuggestions" class="w-full rounded-lg border border-blue-200 bg-white px-2.5 py-1.5 text-sm font-mono text-blue-950" />
-                <datalist id="aiModelSuggestions">
-                  <option value="google/gemma-4-31b-it:free"></option>
-                  <option value="qwen/qwen2.5-vl-72b-instruct:free"></option>
-                  <option value="openrouter/free"></option>
-                  <option value="qwen/qwen3-vl-235b-a22b-instruct"></option>
-                  <option value="qwen/qwen2.5-vl-72b-instruct"></option>
-                  <option value="meta-llama/llama-4-maverick"></option>
-                  <option value="qwen-vl-max"></option>
-                </datalist>
-              </div>
-              <a id="cfgApiHelpLink" href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer" class="text-[11px] text-blue-700 underline font-medium self-end pb-1.5">OpenRouter Key／增值 ↗</a>
-            </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-blue-900 mb-1">AI 模型（OpenRouter）</label>
+            <select id="cfgAiModelSelect" class="w-full rounded-lg border border-blue-300 bg-white px-2.5 py-2 text-xs font-semibold text-blue-950">
+              <option value="openrouter/free">自動免費模型</option>
+              <option value="deepseek/deepseek-v4.1-flash">DeepSeek V4.1 Flash</option>
+              <option value="qwen/qwen3-vl-235b-a22b-instruct">Qwen3 VL 235B</option>
+              <option value="qwen/qwen2.5-vl-72b-instruct">Qwen2.5 VL 72B</option>
+              <option value="custom">自訂模型</option>
+            </select>
+          </div>
+          <div id="cfgCustomModelWrap" class="hidden">
+            <label class="block text-[11px] font-semibold text-blue-900 mb-1">模型名稱</label>
+            <input id="cfgAiModel" type="text" placeholder="例如：deepseek/deepseek-v4.1-flash" class="w-full rounded-lg border border-blue-200 bg-white px-2.5 py-1.5 text-sm font-mono text-blue-950" />
           </div>
         </div>
       </div>
@@ -960,7 +925,7 @@
   <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px] flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl p-5 space-y-4">
       <h3 class="text-base font-bold text-gray-900" id="confirmTitle">確認結算此組局？</h3>
-      <p class="text-xs text-gray-600 leading-relaxed" id="confirmBody">呢一組局嘅所有牌局、玩家名字同盈虧會完整封存到「紀錄」頁面，記分板將會清零準備下一組局。</p>
+      <p class="text-xs text-gray-600 leading-relaxed" id="confirmBody">本組局之牌局、玩家及盈虧將封存至「紀錄」，記分板隨即歸零。</p>
       <div class="flex justify-end gap-2">
         <button id="btnConfirmCancel" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold text-gray-600 bg-gray-100 hover:bg-gray-200 transition">取消</button>
         <button id="btnConfirmOk" type="button" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-emerald-700 hover:bg-emerald-800 transition">確認封存</button>
@@ -978,8 +943,8 @@
     <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden">
       <div class="px-5 py-3.5 bg-purple-800 text-white flex items-center justify-between">
         <div>
-          <h3 class="font-bold text-base">揀選本局萬能牌</h3>
-          <p class="text-[11px] text-purple-200">點選任何一款麻雀牌圖示即刻套用</p>
+          <h3 class="font-bold text-base">選擇本局萬能牌</h3>
+          <p class="text-[11px] text-purple-200">點擊麻雀牌圖示即可套用</p>
         </div>
         <button id="btnCloseWildcardModal" type="button" class="p-1.5 rounded-full hover:bg-white/15">
           <i data-lucide="x" class="w-5 h-5"></i>
@@ -1203,20 +1168,20 @@
             }
             deltas[opts.winner] = winnerGain;
             desc = `${opts.fan} 番自摸`;
-            splitText = `其餘三家各俾 ${wName} ${formatMoney(perZimo)}`;
+            splitText = `其餘三家各付 ${wName} ${formatMoney(perZimo)}`;
           } else if (opts.winType === 'bao') {
             winnerGain = perZimo * 3;
             deltas[opts.loser] = -winnerGain;
             deltas[opts.winner] = winnerGain;
             desc = `${opts.fan} 番包自摸`;
-            splitText = `${lName} 全包俾 ${wName} ${formatMoney(winnerGain)}`;
+            splitText = `${lName} 全包付 ${wName} ${formatMoney(winnerGain)}`;
           } else {
             if (state.config.chongRule === 'full') {
               winnerGain = chongFull;
               deltas[opts.loser] = -chongFull;
               deltas[opts.winner] = chongFull;
               desc = `${opts.fan} 番出銃`;
-              splitText = `${lName} 俾 ${wName} ${formatMoney(chongFull)}`;
+              splitText = `${lName} 付 ${wName} ${formatMoney(chongFull)}`;
             } else {
               const half = chongFull / 2, quarter = chongFull / 4;
               for (let i = 0; i < 4; i++) {
@@ -1227,7 +1192,7 @@
               }
               deltas[opts.winner] = winnerGain;
               desc = `${opts.fan} 番半銃`;
-              splitText = `${lName} 俾 ${formatMoney(half)}，另兩家各俾 ${formatMoney(quarter)} 予 ${wName}`;
+              splitText = `${lName} 付 ${formatMoney(half)}，另兩家各付 ${formatMoney(quarter)} 予 ${wName}`;
             }
           }
         } else {
@@ -1243,19 +1208,19 @@
             }
             deltas[opts.winner] = winnerGain;
             desc = `跑馬仔自摸${horses > 0 ? '＋' + horses + '馬' : ''}${extraBase > 0 ? '＋無鬼' + extraBase + '底' : ''}${mult > 1 ? '×' + mult : ''}`;
-            splitText = `三家各俾 ${wName} ${formatMoney(perPlayer)}`;
+            splitText = `三家各付 ${wName} ${formatMoney(perPlayer)}`;
           } else if (opts.winType === 'bao' || state.config.pmzChong === 'pack') {
             winnerGain = perPlayer * 3;
             deltas[opts.loser] = -winnerGain;
             deltas[opts.winner] = winnerGain;
             desc = `跑馬仔${opts.winType === 'bao' ? '包自摸' : '出銃包三家'}${horses > 0 ? '＋' + horses + '馬' : ''}${extraBase > 0 ? '＋無鬼' + extraBase + '底' : ''}${mult > 1 ? '×' + mult : ''}`;
-            splitText = `${lName} 全包俾 ${wName} ${formatMoney(winnerGain)}`;
+            splitText = `${lName} 全包付 ${wName} ${formatMoney(winnerGain)}`;
           } else {
             winnerGain = perPlayer;
             deltas[opts.loser] = -winnerGain;
             deltas[opts.winner] = winnerGain;
             desc = `跑馬仔出銃${horses > 0 ? '＋' + horses + '馬' : ''}${extraBase > 0 ? '＋無鬼' + extraBase + '底' : ''}${mult > 1 ? '×' + mult : ''}`;
-            splitText = `${lName} 俾 ${wName} ${formatMoney(winnerGain)}`;
+            splitText = `${lName} 付 ${wName} ${formatMoney(winnerGain)}`;
           }
         }
         return { deltas, winnerGain, desc, splitText };
@@ -1268,7 +1233,7 @@
             valid: false,
             reason: tileCodes.length < 14
               ? `仲差 ${14 - tileCodes.length} 隻牌（目前 ${tileCodes.length} / 14 隻）`
-              : `多咗 ${tileCodes.length - 18} 隻牌（連四槓最多 18 隻）`
+              : `超出 ${tileCodes.length - 18} 張牌（最多 18 張）`
           };
         }
         const kongsNeeded = tileCodes.length - 14;
@@ -1749,7 +1714,7 @@
         document.getElementById('tableCenterMode').textContent = isHk
           ? `香港牌 ${state.config.minFan}番起`
           : `跑馬仔 ${state.config.pmzAllowChow ? '可上牌' : '碰槓'}・HK$${state.config.pmzBase}底`;
-        document.getElementById('tableRoundPayoutText').textContent = state.tableRoundSummary || '長按贏家計分，即時顯示邊個俾幾多錢';
+        document.getElementById('tableRoundPayoutText').textContent = state.tableRoundSummary || '長按勝家即可計分並顯示結算金額';
 
         [0, 1, 2, 3].forEach(idx => {
           const slot = document.getElementById('tableSeat' + idx);
@@ -1870,7 +1835,7 @@
         const list = document.getElementById('recentRoundsList');
         const recent = state.history.slice(0, 3);
         if (recent.length === 0) {
-          list.innerHTML = '<div class="text-xs text-gray-400 text-center py-4">暫時未有對局紀錄，長按上面麻雀枱嘅贏家即可開始計分。</div>';
+          list.innerHTML = '<div class="text-xs text-gray-400 text-center py-4">尚無對局紀錄，長按牌桌勝家即可開始計分。</div>';
           return;
         }
         list.innerHTML = '';
@@ -1940,13 +1905,13 @@
         const transfers = calculateSettlement(state.players);
         const sList = document.getElementById('settlementList');
         if (transfers.length === 0) {
-          sList.innerHTML = '<div class="text-xs text-gray-400 py-2 text-center">目前四家平手，暫時唔使過數。</div>';
+          sList.innerHTML = '<div class="text-xs text-gray-400 py-2 text-center">四家平手，無須結算。</div>';
         } else {
           sList.innerHTML = transfers.map(t => `
             <div class="flex items-center justify-between p-2.5 rounded-xl bg-gray-50 border border-gray-200/70">
               <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-gray-800">
                 <span class="text-red-600 font-bold">${escapeHtml(t.from)}</span>
-                <span class="text-gray-400">→ 俾 →</span>
+                <span class="text-gray-400">→ 付 →</span>
                 <span class="text-emerald-700 font-bold">${escapeHtml(t.to)}</span>
               </div>
               <span class="text-sm font-extrabold text-gray-900">${formatMoney(t.amount)}</span>
@@ -1966,7 +1931,7 @@
           container.innerHTML = `
             <div class="bg-white rounded-2xl border border-dashed border-gray-300 p-8 text-center space-y-2">
               <div class="text-sm font-bold text-gray-500">暫時未有組局紀錄</div>
-              <div class="text-xs text-gray-400">開始計分後，呢度會顯示進行中組局；喺「記分板」按「結算並封存此組局」就會永久保存。</div>
+              <div class="text-xs text-gray-400">開始計分後將顯示進行中組局；於記分板封存即可永久保存。</div>
             </div>`;
           return;
         }
@@ -2075,37 +2040,37 @@
       // ===================== FAN GUIDE (USING SPRITE TILES) =====================
       let activeGuideCat = 'all';
       const FAN_GUIDE_ITEMS = [
-        { cat: 'basic', name: '雞糊', fanText: '0 番', desc: '最基本嘅食糊牌型：只要湊齊「4 組順子或刻子 ＋ 1 對將眼」就食得，但冇任何特別花色或番子加分。只有「0 番起糊」玩法先可以食雞糊。', tiles: ['1m','2m','3m','4p','5p','6p','2s','3s','4s','7s','7s','7s','9m','9m'] },
-        { cat: 'basic', name: '平糊', fanText: '1 番', desc: '4 組牌全部都係「順子」（例如一二三、四五六），完全冇刻子，再加任意 1 對將眼。新手最易湊到嘅 1 番牌型。', tiles: ['1m','2m','3m','4m','5m','6m','2p','3p','4p','6s','7s','8s','5p','5p'] },
-        { cat: 'basic', name: '番子刻子（中／發／白／門風／圈風）', fanText: '每組 1 番', desc: '湊齊三隻「紅中、發財、白板」任何一組都即刻加 1 番。至於「東、南、西、北」風牌，只有同自己坐嘅位置（門風）或者當時打緊嘅圈（圈風）一樣先計 1 番；如果兩樣撞啱一樣（例如東圈坐東位碰東風），一組就計 2 番！', tiles: ['5z','5z','5z','6z','6z','6z','1z','1z','1z'] },
-        { cat: 'basic', name: '混一色', fanText: '3 番', desc: '成副牌只留「一種花色」（全萬、全筒或全索）再配搭番子（東南西北中發白）。可以同對對糊、番子刻子疊加計番。', tiles: ['1p','2p','3p','4p','5p','6p','7p','8p','9p','5z','5z','5z','6z','6z'] },
-        { cat: 'basic', name: '對對糊', fanText: '3 番', desc: '4 組牌全部都係「三隻一樣」嘅刻子（自己摸或者碰返嚟都計），冇任何順子，加 1 對將眼。最常同混一色疊加變成 6 番！', tiles: ['2m','2m','2m','5p','5p','5p','8s','8s','8s','1z','1z','1z','7p','7p'] },
-        { cat: 'big', name: '花么九（混么九）', fanText: '4 番', desc: '成副牌只用「一、九」數字牌（么九牌）同番子砌成嘅對對糊（已包對對糊，合共 4 番）。', tiles: ['1m','1m','1m','9p','9p','9p','1s','1s','1s','5z','5z','5z','1z','1z'] },
-        { cat: 'big', name: '七對子（嚦咕嚦咕）', fanText: '4 番', desc: '唔跟傳統 4 組＋1 對，改為全副 14 隻牌湊成「7 對相同嘅牌」。唔可以上牌或碰牌，必須全靠自己摸或食最後一隻銃。', tiles: ['1m','1m','3m','3m','5p','5p','7p','7p','2s','2s','8s','8s','5z','5z'] },
-        { cat: 'big', name: '小三元', fanText: '5 番', desc: '中、發、白三款入面，有兩款係三隻刻子，剩低嗰款做將眼（一對）。', tiles: ['5z','5z','5z','6z','6z','6z','7z','7z','2m','3m','4m','7p','8p','9p'] },
-        { cat: 'big', name: '小四喜', fanText: '6 番', desc: '東、南、西、北四款風牌入面，有三款係刻子，剩低嗰隻風做將眼（一對）。可另計混一色／對對糊。', tiles: ['1z','1z','1z','2z','2z','2z','3z','3z','3z','4z','4z','4s','5s','6s'] },
-        { cat: 'big', name: '清一色', fanText: '7 番', desc: '全副 14 隻牌清一色只用「同一種花色」（全萬、全筒或全索），一隻番子都冇！通常再加自摸或對對糊就即刻爆棚。', tiles: ['1m','2m','3m','3m','4m','5m','6m','6m','6m','7m','8m','9m','9m','9m'] },
-        { cat: 'big', name: '大三元', fanText: '8 番', desc: '同時集齊「紅中、發財、白板」三組刻子。', tiles: ['5z','5z','5z','6z','6z','6z','7z','7z','7z','2s','3s','4s','8p','8p'] },
-        { cat: 'big', name: '坎坎糊（四暗刻）', fanText: '8 番', desc: '門前清唔碰唔槓，全靠自己摸齊 4 組暗刻加 1 對眼（雙碰聽牌必須自摸，單吊將眼可食出銃）。', tiles: ['1p','1p','1p','4p','4p','4p','7s','7s','7s','9m','9m','9m','5z','5z'] },
-        { cat: 'big', name: '槓上槓自摸', fanText: '8 番', desc: '連續開槓兩次（中間冇補花）之後，補牌即刻自摸食糊！', tiles: [] },
-        { cat: 'limit', name: '字一色', fanText: '10 番', desc: '全副 14 隻牌完全冇萬筒索，全部由番子（東南西北中發白）組成。', tiles: ['1z','1z','1z','2z','2z','2z','5z','5z','5z','6z','6z','6z','7z','7z'] },
-        { cat: 'limit', name: '清么九', fanText: '10 番', desc: '全副 14 隻牌全部由「一」同「九」組成（冇番子）。', tiles: ['1m','1m','1m','9m','9m','9m','1p','1p','1p','9s','9s','9s','1s','1s'] },
-        { cat: 'limit', name: '九子連環（九蓮寶燈）', fanText: '10 番', desc: '門前清集齊同一花色嘅「1112345678999」，再加任何一隻同花色牌食糊。', tiles: ['1m','1m','1m','2m','3m','4m','5m','6m','7m','8m','9m','9m','9m','5m'] },
-        { cat: 'limit', name: '地糊', fanText: '10 番', desc: '閒家喺開局第一輪即食莊家打出嘅第一隻牌（或開局第一輪自摸，視枱規而定；部分枱規計 13 番例牌）。', tiles: [] },
-        { cat: 'limit', name: '天糊', fanText: '13 番', desc: '莊家一開局拎齊 14 隻牌（補花後）一隻都未打就即刻自摸食糊！', tiles: [] },
-        { cat: 'limit', name: '十三么', fanText: '13 番', desc: '全副 14 隻牌集齊「一萬、九萬、一筒、九筒、一索、九索、東、南、西、北、中、發、白」各一隻，再多一隻重複做對。', tiles: ['1m','9m','1p','9p','1s','9s','1z','2z','3z','4z','5z','6z','7z','5z'] },
-        { cat: 'limit', name: '大四喜', fanText: '13 番', desc: '同時集齊「東、南、西、北」四組刻子，再加任意一對將眼。', tiles: ['1z','1z','1z','2z','2z','2z','3z','3z','3z','4z','4z','4z','5m','5m'] },
-        { cat: 'limit', name: '十八羅漢', fanText: '13 番', desc: '全副牌開齊 4 組槓牌（共 16 隻）再加 1 對將眼，合共 18 隻牌食糊！', tiles: ['1m','1m','1m','1m','5p','5p','5p','5p','8s','8s','8s','8s','1z','1z','1z','1z','5z','5z'] },
-        { cat: 'limit', name: '大花糊（八仙過海）', fanText: '13 番', desc: '集齊全部 8 隻花牌（春夏秋冬、梅蘭菊竹）即刻食糊！（部分枱規計 8 番自摸）', tiles: ['f1','f2','f3','f4','f5','f6','f7','f8'] },
-        { cat: 'bonus', name: '無花', fanText: '+1 番', desc: '成局由頭到尾都冇摸過任何花牌（打花牌枱規下，食糊時一隻花都冇即可加 1 番）。', tiles: [] },
-        { cat: 'bonus', name: '正花', fanText: '每隻 +1 番', desc: '摸到同自己門風數字吻合嘅花牌：東位「1 春／梅」、南位「2 夏／蘭」、西位「3 秋／菊」、北位「4 冬／竹」，每隻加 1 番。', tiles: ['f1','f2','f3','f4'] },
-        { cat: 'bonus', name: '一台花', fanText: '+2 番', desc: '集齊整套四季花（春、夏、秋、冬）或者整套四君子（梅、蘭、竹、菊）四隻花牌，加 2 番。', tiles: ['f1','f2','f3','f4','f5','f6','f7','f8'] },
-        { cat: 'big', name: '花糊（七隻花）', fanText: '3 番', desc: '集齊任意 7 隻花牌即可食糊（一般計 3 番；部分枱規為花糊 2 番＋自摸 1 番）。', tiles: ['f1','f2','f3','f4','f5','f6','f7'] },
-        { cat: 'bonus', name: '自摸', fanText: '+1 番', desc: '最後食糊嗰隻牌係自己從牌山親手摸返嚟（唔係食人哋打出嘅牌），其餘三家都要一齊俾錢你。', tiles: [] },
-        { cat: 'bonus', name: '門前清（唔求人）', fanText: '+1 番', desc: '由頭到尾冇上、冇碰、冇明槓（暗槓唔影響），直到食糊加 1 番。', tiles: [] },
-        { cat: 'bonus', name: '槓上開花', fanText: '+1 番', desc: '開槓後喺牌尾補摸一隻牌即刻自摸食糊，加 1 番。', tiles: [] },
-        { cat: 'bonus', name: '搶槓', fanText: '+1 番', desc: '對手加槓時嗰隻牌啱啱好係你叫糊要食嘅牌，可以即刻搶槓食糊，加 1 番。', tiles: [] },
-        { cat: 'bonus', name: '海底撈月', fanText: '+1 番', desc: '摸牌牆最後一隻牌即刻自摸食糊，加 1 番。', tiles: [] }
+        { cat: 'basic', name: '雞糊', fanText: '0 番', desc: '基本牌型：4 組順子或刻子加 1 對將眼，無額外番種（僅適用 0 番起糊）。', tiles: ['1m','2m','3m','4p','5p','6p','2s','3s','4s','7s','7s','7s','9m','9m'] },
+        { cat: 'basic', name: '平糊', fanText: '1 番', desc: '4 組全為順子，無刻子，加 1 對將眼。', tiles: ['1m','2m','3m','4m','5m','6m','2p','3p','4p','6s','7s','8s','5p','5p'] },
+        { cat: 'basic', name: '番子刻子（中／發／白／門風／圈風）', fanText: '每組 1 番', desc: '三元牌（中發白）每組 1 番；門風或圈風刻子各 1 番（重疊計 2 番）。', tiles: ['5z','5z','5z','6z','6z','6z','1z','1z','1z'] },
+        { cat: 'basic', name: '混一色', fanText: '3 番', desc: '由單一數牌花色加番子組成，可與對對糊、番子疊加。', tiles: ['1p','2p','3p','4p','5p','6p','7p','8p','9p','5z','5z','5z','6z','6z'] },
+        { cat: 'basic', name: '對對糊', fanText: '3 番', desc: '4 組全為刻子或槓子，無順子，加 1 對將眼。', tiles: ['2m','2m','2m','5p','5p','5p','8s','8s','8s','1z','1z','1z','7p','7p'] },
+        { cat: 'big', name: '花么九（混么九）', fanText: '4 番', desc: '全副僅由一、九數牌及番子組成之對對糊（已含對對糊）。', tiles: ['1m','1m','1m','9p','9p','9p','1s','1s','1s','5z','5z','5z','1z','1z'] },
+        { cat: 'big', name: '七對子（嚦咕嚦咕）', fanText: '4 番', desc: '門前清集齊 7 個對子（不可上牌或碰牌）。', tiles: ['1m','1m','3m','3m','5p','5p','7p','7p','2s','2s','8s','8s','5z','5z'] },
+        { cat: 'big', name: '小三元', fanText: '5 番', desc: '中發白其二為刻子，餘一作將眼。', tiles: ['5z','5z','5z','6z','6z','6z','7z','7z','2m','3m','4m','7p','8p','9p'] },
+        { cat: 'big', name: '小四喜', fanText: '6 番', desc: '東南西北其三為刻子，餘一作將眼（可另計混一色／對對糊）。', tiles: ['1z','1z','1z','2z','2z','2z','3z','3z','3z','4z','4z','4s','5s','6s'] },
+        { cat: 'big', name: '清一色', fanText: '7 番', desc: '全副僅由單一數牌花色組成，不含番子。', tiles: ['1m','2m','3m','3m','4m','5m','6m','6m','6m','7m','8m','9m','9m','9m'] },
+        { cat: 'big', name: '大三元', fanText: '8 番', desc: '同時集齊中、發、白三組刻子。', tiles: ['5z','5z','5z','6z','6z','6z','7z','7z','7z','2s','3s','4s','8p','8p'] },
+        { cat: 'big', name: '坎坎糊（四暗刻）', fanText: '8 番', desc: '門前清自摸或單吊完成 4 組暗刻加 1 對將眼。', tiles: ['1p','1p','1p','4p','4p','4p','7s','7s','7s','9m','9m','9m','5z','5z'] },
+        { cat: 'big', name: '槓上槓自摸', fanText: '8 番', desc: '連續開槓兩次後補牌自摸。', tiles: [] },
+        { cat: 'limit', name: '字一色', fanText: '10 番', desc: '全副僅由番子（東南西北中發白）組成。', tiles: ['1z','1z','1z','2z','2z','2z','5z','5z','5z','6z','6z','6z','7z','7z'] },
+        { cat: 'limit', name: '清么九', fanText: '10 番', desc: '全副僅由一、九數牌組成，不含番子。', tiles: ['1m','1m','1m','9m','9m','9m','1p','1p','1p','9s','9s','9s','1s','1s'] },
+        { cat: 'limit', name: '九子連環（九蓮寶燈）', fanText: '10 番', desc: '門前清集齊同花色「1112345678999」再加同花色任意一張。', tiles: ['1m','1m','1m','2m','3m','4m','5m','6m','7m','8m','9m','9m','9m','5m'] },
+        { cat: 'limit', name: '地糊', fanText: '10 番', desc: '閒家於開局第一輪食莊家首打牌或首摸自摸。', tiles: [] },
+        { cat: 'limit', name: '天糊', fanText: '13 番', desc: '莊家起手即自摸（未打出任何牌）。', tiles: [] },
+        { cat: 'limit', name: '十三么', fanText: '13 番', desc: '集齊十三種么九及番子各一，再加其中一張成對。', tiles: ['1m','9m','1p','9p','1s','9s','1z','2z','3z','4z','5z','6z','7z','5z'] },
+        { cat: 'limit', name: '大四喜', fanText: '13 番', desc: '同時集齊東南西北四組刻子加一對將眼。', tiles: ['1z','1z','1z','2z','2z','2z','3z','3z','3z','4z','4z','4z','5m','5m'] },
+        { cat: 'limit', name: '十八羅漢', fanText: '13 番', desc: '全副開齊 4 組槓牌加 1 對將眼（共 18 張）。', tiles: ['1m','1m','1m','1m','5p','5p','5p','5p','8s','8s','8s','8s','1z','1z','1z','1z','5z','5z'] },
+        { cat: 'limit', name: '大花糊（八仙過海）', fanText: '13 番', desc: '集齊全部 8 張花牌（春夏秋冬、梅蘭菊竹）。', tiles: ['f1','f2','f3','f4','f5','f6','f7','f8'] },
+        { cat: 'bonus', name: '無花', fanText: '+1 番', desc: '整局未摸獲任何花牌。', tiles: [] },
+        { cat: 'bonus', name: '正花', fanText: '每隻 +1 番', desc: '花牌數字與門風一致（東 1、南 2、西 3、北 4），每張加 1 番。', tiles: ['f1','f2','f3','f4'] },
+        { cat: 'bonus', name: '一台花', fanText: '+2 番', desc: '集齊整套四季花（春夏秋冬）或四君子（梅蘭菊竹）。', tiles: ['f1','f2','f3','f4','f5','f6','f7','f8'] },
+        { cat: 'big', name: '花糊（七隻花）', fanText: '3 番', desc: '集齊任意 7 張花牌。', tiles: ['f1','f2','f3','f4','f5','f6','f7'] },
+        { cat: 'bonus', name: '自摸', fanText: '+1 番', desc: '自行摸進食糊牌，三家同付。', tiles: [] },
+        { cat: 'bonus', name: '門前清（唔求人）', fanText: '+1 番', desc: '全程未上、未碰、未明槓（暗槓除外）。', tiles: [] },
+        { cat: 'bonus', name: '槓上開花', fanText: '+1 番', desc: '開槓後於牌尾補牌自摸。', tiles: [] },
+        { cat: 'bonus', name: '搶槓', fanText: '+1 番', desc: '他家加槓之牌正好成糊，即時搶槓。', tiles: [] },
+        { cat: 'bonus', name: '海底撈月', fanText: '+1 番', desc: '摸取牌牆最後一張自摸。', tiles: [] }
       ];
 
       function renderFanGuide() {
@@ -2169,6 +2134,90 @@
         { id: 'tianhu', label: '天糊', fan: 13, isLimit: true },
         { id: 'dihu', label: '地糊', fan: 10, isLimit: true }
       ];
+
+      const FAN_PRESET_CONFLICTS = {
+        zimo: [],
+        menqing: ['shibaluohan'],
+        noflower: ['yitai', 'huahu', 'dahuahu'],
+        pinghu: ['duidui', 'huayao', 'qiduizi', 'xiaosanyuan', 'xiaosixi', 'dasanyuan', 'dasixi', 'kankanhu', 'ziyise', 'qingyaojiu', 'shisanyao', 'shibaluohan'],
+        gangkai: ['ganggang', 'qiduizi', 'tianhu', 'dihu'],
+        haidi: ['tianhu', 'dihu'],
+        yitai: ['noflower'],
+        huahu: ['noflower', 'dahuahu'],
+        hunyise: ['qingyise', 'ziyise', 'qingyaojiu', 'jiuzilianhuan', 'shisanyao'],
+        duidui: ['pinghu', 'huayao', 'qiduizi', 'kankanhu', 'qingyaojiu', 'jiuzilianhuan', 'shisanyao'],
+        huayao: ['pinghu', 'duidui', 'qiduizi', 'qingyise', 'ziyise', 'qingyaojiu', 'jiuzilianhuan', 'shisanyao'],
+        qiduizi: ['pinghu', 'duidui', 'huayao', 'gangkai', 'ganggang', 'kankanhu', 'shibaluohan', 'jiuzilianhuan', 'shisanyao', 'dasanyuan', 'dasixi'],
+        xiaosanyuan: ['pinghu', 'dasanyuan', 'qingyise', 'qingyaojiu', 'jiuzilianhuan', 'shisanyao', 'dasixi'],
+        xiaosixi: ['pinghu', 'dasixi', 'qingyise', 'qingyaojiu', 'jiuzilianhuan', 'shisanyao', 'dasanyuan'],
+        qingyise: ['hunyise', 'ziyise', 'huayao', 'qingyaojiu', 'xiaosanyuan', 'xiaosixi', 'dasanyuan', 'dasixi', 'shisanyao'],
+        dasanyuan: ['pinghu', 'xiaosanyuan', 'qingyise', 'qingyaojiu', 'jiuzilianhuan', 'shisanyao', 'dasixi', 'qiduizi'],
+        kankanhu: ['pinghu', 'duidui', 'qiduizi', 'jiuzilianhuan', 'shisanyao', 'shibaluohan'],
+        ganggang: ['gangkai', 'qiduizi', 'tianhu', 'dihu'],
+        ziyise: ['pinghu', 'hunyise', 'qingyise', 'huayao', 'qingyaojiu', 'jiuzilianhuan', 'shisanyao'],
+        qingyaojiu: ['pinghu', 'duidui', 'huayao', 'hunyise', 'qingyise', 'ziyise', 'jiuzilianhuan', 'shisanyao', 'xiaosanyuan', 'dasanyuan', 'xiaosixi', 'dasixi'],
+        jiuzilianhuan: ['hunyise', 'duidui', 'huayao', 'qiduizi', 'xiaosanyuan', 'xiaosixi', 'dasanyuan', 'dasixi', 'kankanhu', 'ziyise', 'qingyaojiu', 'shisanyao', 'shibaluohan'],
+        shisanyao: ['pinghu', 'duidui', 'huayao', 'qiduizi', 'hunyise', 'qingyise', 'ziyise', 'qingyaojiu', 'jiuzilianhuan', 'xiaosanyuan', 'dasanyuan', 'xiaosixi', 'dasixi', 'kankanhu', 'shibaluohan'],
+        dasixi: ['pinghu', 'xiaosixi', 'qingyise', 'qingyaojiu', 'jiuzilianhuan', 'shisanyao', 'xiaosanyuan', 'dasanyuan', 'qiduizi'],
+        shibaluohan: ['menqing', 'pinghu', 'qiduizi', 'jiuzilianhuan', 'shisanyao', 'kankanhu'],
+        dahuahu: ['noflower', 'huahu'],
+        tianhu: ['dihu', 'gangkai', 'ganggang', 'haidi'],
+        dihu: ['tianhu', 'gangkai', 'ganggang', 'haidi']
+      };
+
+      function isFanPresetDisabled(id) {
+        const isZimo = flow.winType === 'zimo';
+        if (!isZimo && (id === 'zimo' || id === 'gangkai' || id === 'ganggang' || id === 'tianhu')) return true;
+        if (id === 'tianhu' && flow.winner !== state.dealerIndex) return true;
+        if (id === 'dihu' && flow.winner === state.dealerIndex) return true;
+        const conflicts = FAN_PRESET_CONFLICTS[id] || [];
+        return conflicts.some(c => !!flow.selectedChips[c]);
+      }
+
+      function sanitizeFanPresets() {
+        const isZimo = flow.winType === 'zimo';
+        if (!isZimo) {
+          flow.selectedChips.zimo = false;
+          flow.selectedChips.gangkai = false;
+          flow.selectedChips.ganggang = false;
+          flow.selectedChips.tianhu = false;
+        }
+        if (flow.winner !== state.dealerIndex) flow.selectedChips.tianhu = false;
+        if (flow.winner === state.dealerIndex) flow.selectedChips.dihu = false;
+      }
+
+      function isTileFlagDisabled(flag) {
+        const isZimo = flow.winType === 'zimo';
+        if (!isZimo && (flag === 'gangkai' || flag === 'ganggang' || flag === 'haidi' || flag === 'tianhu')) return true;
+        if (isZimo && flag === 'qianggang') return true;
+        if (flag === 'tianhu' && flow.winner !== state.dealerIndex) return true;
+        if (flag === 'dihu' && flow.winner === state.dealerIndex) return true;
+        const f = flow.tileFlags;
+        const map = {
+          menqing: [],
+          gangkai: ['ganggang', 'qianggang', 'haidi', 'tianhu', 'dihu'],
+          ganggang: ['gangkai', 'qianggang', 'haidi', 'tianhu', 'dihu'],
+          qianggang: ['gangkai', 'ganggang', 'haidi', 'tianhu', 'dihu'],
+          haidi: ['gangkai', 'ganggang', 'qianggang', 'tianhu', 'dihu'],
+          tianhu: ['dihu', 'gangkai', 'ganggang', 'qianggang', 'haidi'],
+          dihu: ['tianhu', 'gangkai', 'ganggang', 'qianggang', 'haidi']
+        };
+        return (map[flag] || []).some(other => !!f[other]);
+      }
+
+      function sanitizeTileFlags() {
+        const isZimo = flow.winType === 'zimo';
+        if (!isZimo) {
+          flow.tileFlags.gangkai = false;
+          flow.tileFlags.ganggang = false;
+          flow.tileFlags.haidi = false;
+          flow.tileFlags.tianhu = false;
+        } else {
+          flow.tileFlags.qianggang = false;
+        }
+        if (flow.winner !== state.dealerIndex) flow.tileFlags.tianhu = false;
+        if (flow.winner === state.dealerIndex) flow.tileFlags.dihu = false;
+      }
 
       let flow = {
         step: 'menu', // 'menu' | 'fan' | 'tiles'
@@ -2245,9 +2294,9 @@
         document.getElementById('flowStepTiles').classList.toggle('hidden', flow.step !== 'tiles');
 
         if (flow.step === 'menu') {
-          document.getElementById('scoreFlowSubtitle').textContent = '請揀選計分方式';
-          document.getElementById('menuFanTitle').textContent = isHk ? '直接入番數（計番機）' : '跑馬仔計分（揀馬數／記槓）';
-          document.getElementById('menuFanDesc').textContent = isHk ? '點選常見番種自動加總，或直接加減番數計錢' : '揀中馬數即時過數，或記明槓／暗槓';
+          document.getElementById('scoreFlowSubtitle').textContent = '請選擇計分方式';
+          document.getElementById('menuFanTitle').textContent = isHk ? '直接入番數（計番機）' : '跑馬仔計分（馬數／槓牌）';
+          document.getElementById('menuFanDesc').textContent = isHk ? '勾選番種自動加總，或直接加減番數' : '選擇中馬數或記錄槓牌';
           renderAiQuota();
           if (state.config.aiProvider === 'openrouter' && state.config.apiKey) fetchOpenRouterQuota(false);
         } else if (flow.step === 'fan') {
@@ -2256,7 +2305,7 @@
         } else if (flow.step === 'crop') {
           document.getElementById('scoreFlowSubtitle').textContent = '裁切牌組';
         } else if (flow.step === 'tiles') {
-          document.getElementById('scoreFlowSubtitle').textContent = flow.fromPhoto ? '影相 AI 識牌・確認微調' : '直接入牌組・自動計番';
+          document.getElementById('scoreFlowSubtitle').textContent = flow.fromPhoto ? '拍照識別・確認微調' : '手動選牌・自動計番';
           renderFlowTilesStep();
         }
       }
@@ -2298,7 +2347,7 @@
         });
         const showLoser = flow.winType !== 'zimo';
         document.getElementById('fanLoserWrap').classList.toggle('hidden', !showLoser);
-        document.getElementById('fanLoserLabel').textContent = flow.winType === 'bao' ? '邊個包自摸？' : '邊個出銃？';
+        document.getElementById('fanLoserLabel').textContent = flow.winType === 'bao' ? '包自摸者' : '出銃者';
         const lGrid = document.getElementById('fanLoserGrid');
         lGrid.innerHTML = '';
         state.players.filter(p => p.id !== flow.winner).forEach(p => {
@@ -2313,6 +2362,7 @@
           lGrid.appendChild(btn);
         });
 
+        sanitizeFanPresets();
         const totalFan = getFanCalcTotal();
         if (isHk) {
           document.getElementById('fanCalcModeLabel').textContent = state.config.maxFan >= 999 ? '計番機總計（沒有上限）' : `計番機總計（${state.config.maxFan}番封頂）`;
@@ -2324,15 +2374,23 @@
           chipsGrid.innerHTML = '';
           FAN_CALC_PRESETS.forEach(p => {
             const active = !!flow.selectedChips[p.id];
+            const disabled = !active && isFanPresetDisabled(p.id);
             const btn = document.createElement('button');
             btn.type = 'button';
+            btn.disabled = disabled;
             btn.className = `py-2 px-2 rounded-xl border text-xs font-bold flex items-center justify-between gap-1 transition ${
-              active ? 'bg-amber-500 text-white border-amber-500 shadow-sm' : 'bg-gray-50 text-gray-800 border-gray-200 hover:bg-amber-50'
+              active
+                ? 'bg-amber-500 text-white border-amber-500 shadow-sm'
+                : (disabled ? 'bg-gray-100 text-gray-400 border-gray-200 opacity-45 cursor-not-allowed' : 'bg-gray-50 text-gray-800 border-gray-200 hover:bg-amber-50')
             }`;
             btn.innerHTML = `<span class="truncate">${p.label}</span><span class="text-[10px] opacity-85 shrink-0">${p.isLimit ? p.fan + '番' : '+' + p.fan}</span>`;
             btn.addEventListener('click', () => {
+              if (disabled) return;
               flow.selectedChips[p.id] = !flow.selectedChips[p.id];
               if (p.id === 'noflower' && flow.selectedChips.noflower) flow.flowerCount = 0;
+              if (p.id === 'yitai' || p.id === 'huahu' || p.id === 'dahuahu') {
+                if (flow.selectedChips[p.id]) flow.selectedChips.noflower = false;
+              }
               renderFlowFanStep();
             });
             chipsGrid.appendChild(btn);
@@ -2428,7 +2486,7 @@
         const tray = document.getElementById('handTray');
         tray.innerHTML = '';
         if (flow.hand.length === 0) {
-          tray.innerHTML = '<span class="text-xs text-gray-400 w-full text-center py-2">喺下面點選 14 隻麻雀牌（有槓可加至 15–18 隻）</span>';
+          tray.innerHTML = '<span class="text-xs text-gray-400 w-full text-center py-2">請於下方選取 14 張牌（含槓牌最多 18 張）</span>';
         } else {
           flow.hand.forEach((code, idx) => {
             const el = createTileEl(code, 'w-[34px] h-[46px]');
@@ -2468,14 +2526,14 @@
         groups.forEach(g => {
           if (flow.suitFilter !== 'all' && flow.suitFilter !== g.suit) return;
           const row = document.createElement('div');
-          row.className = 'flex flex-wrap gap-1';
+          row.className = 'grid grid-cols-5 gap-2 justify-items-center';
           g.codes.forEach(code => {
-            const el = createTileEl(code, 'w-[34px] h-[46px]');
+            const el = createTileEl(code, 'w-[46px] h-[61px]');
             el.addEventListener('click', () => {
               if (TILES[code].isFlower) {
                 flow.flowers = flow.flowers.includes(code) ? flow.flowers.filter(x => x !== code) : [...flow.flowers, code];
               } else {
-                if (flow.hand.length >= 18) { showToast('連四槓最多 18 隻牌，點上面嘅牌可移除'); return; }
+                if (flow.hand.length >= 18) { showToast('最多 18 張牌，點擊上方牌面即可移除'); return; }
                 if (flow.hand.filter(x => x === code).length >= 4) { showToast(`${TILES[code].label} 最多 4 隻`); return; }
                 flow.hand.push(code);
               }
@@ -2506,10 +2564,16 @@
           tlGrid.appendChild(btn);
         });
 
+        sanitizeTileFlags();
         document.querySelectorAll('.flag-chip').forEach(btn => {
-          const active = !!flow.tileFlags[btn.dataset.flag];
+          const flag = btn.dataset.flag;
+          const active = !!flow.tileFlags[flag];
+          const disabled = !active && isTileFlagDisabled(flag);
+          btn.disabled = disabled;
           btn.className = `flag-chip text-[11px] px-2 py-1 rounded-full border font-medium transition ${
-            active ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-gray-50 text-gray-700 border-gray-200'
+            active
+              ? 'bg-emerald-700 text-white border-emerald-700'
+              : (disabled ? 'bg-gray-100 text-gray-400 border-gray-200 opacity-45 cursor-not-allowed' : 'bg-gray-50 text-gray-700 border-gray-200')
           }`;
         });
 
@@ -2779,80 +2843,145 @@
         return inter / Math.max(1e-6, areaA + areaB - inter);
       }
 
+      function buildOnnxSlices(width, height) {
+        const aspect = width / Math.max(1, height);
+        if (aspect <= 1.75) return [{ sx: 0, sw: width }];
+        if (aspect <= 3.2) {
+          const splitRight = Math.round(width * 0.58);
+          const start2 = Math.round(width * 0.42);
+          return [
+            { sx: 0, sw: splitRight },
+            { sx: start2, sw: width - start2 }
+          ];
+        }
+        const s1 = Math.round(width * 0.40);
+        const x2 = Math.round(width * 0.30);
+        const x3 = Math.round(width * 0.60);
+        return [
+          { sx: 0, sw: s1 },
+          { sx: x2, sw: Math.round(width * 0.40) },
+          { sx: x3, sw: width - x3 }
+        ];
+      }
+
       async function runOnnxTileRecognition(srcCanvas) {
         if (typeof ort === 'undefined') throw new Error('ONNX 引擎尚未載入，請檢查網絡連線');
         ort.env.wasm.wasmPaths = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/';
         const modelUrl = (state.config.onnxModelUrl || './mahjong-medium.onnx').trim();
         if (!cachedOnnxSession || cachedOnnxUrl !== modelUrl) {
-          showFlowAiBanner('blue', '正在載入本地 ONNX 模型（首次需下載數 MB，之後會快取）...', true);
+          showFlowAiBanner('blue', '正在載入 ONNX 模型...', true);
           cachedOnnxSession = await ort.InferenceSession.create(modelUrl, { executionProviders: ['wasm'] });
           cachedOnnxUrl = modelUrl;
         }
-        showFlowAiBanner('blue', '本地 ONNX 模型正在極速辨識牌面...', true);
 
         const size = 640;
+        const confThreshold = 0.45;
+        const slices = buildOnnxSlices(srcCanvas.width, srcCanvas.height);
+        showFlowAiBanner(
+          'blue',
+          slices.length > 1
+            ? `ONNX 模型識別中（${slices.length} 段高清切片）...`
+            : 'ONNX 模型識別中...',
+          true
+        );
+
         const lb = document.createElement('canvas');
         lb.width = size; lb.height = size;
         const lctx = lb.getContext('2d');
-        lctx.fillStyle = '#727272';
-        lctx.fillRect(0, 0, size, size);
-        const scale = Math.min(size / srcCanvas.width, size / srcCanvas.height);
-        const nw = Math.round(srcCanvas.width * scale);
-        const nh = Math.round(srcCanvas.height * scale);
-        const dx = Math.floor((size - nw) / 2);
-        const dy = Math.floor((size - nh) / 2);
-        lctx.drawImage(srcCanvas, 0, 0, srcCanvas.width, srcCanvas.height, dx, dy, nw, nh);
-
-        const imgData = lctx.getImageData(0, 0, size, size).data;
-        const floatData = new Float32Array(3 * size * size);
         const plane = size * size;
-        for (let i = 0; i < plane; i++) {
-          floatData[i] = imgData[i * 4] / 255.0;
-          floatData[plane + i] = imgData[i * 4 + 1] / 255.0;
-          floatData[2 * plane + i] = imgData[i * 4 + 2] / 255.0;
-        }
-        const tensor = new ort.Tensor('float32', floatData, [1, 3, size, size]);
         const inputName = cachedOnnxSession.inputNames[0] || 'images';
-        const results = await cachedOnnxSession.run({ [inputName]: tensor });
-        const out = results[cachedOnnxSession.outputNames[0]];
-        const dims = out.dims;
-        const data = out.data;
-
-        let numAttrs, numBoxes, transposed = false;
-        if (dims.length === 3 && dims[1] < dims[2]) {
-          numAttrs = dims[1]; numBoxes = dims[2]; transposed = false;
-        } else {
-          numBoxes = dims[1]; numAttrs = dims[2]; transposed = true;
-        }
-        const nc = numAttrs - 4;
-        const labels = nc === 42 ? YOLO_42_LABELS : (nc === 38 ? YOLO_38_LABELS : YOLO_34_LABELS);
         const dets = [];
-        for (let i = 0; i < numBoxes; i++) {
-          let bestC = -1, bestS = 0.30;
-          for (let c = 0; c < nc; c++) {
-            const s = transposed ? data[i * numAttrs + 4 + c] : data[(4 + c) * numBoxes + i];
-            if (s > bestS) { bestS = s; bestC = c; }
+        let nc = 34;
+
+        for (let sIdx = 0; sIdx < slices.length; sIdx++) {
+          const slice = slices[sIdx];
+          lctx.fillStyle = '#727272';
+          lctx.fillRect(0, 0, size, size);
+          const scale = Math.min(size / slice.sw, size / srcCanvas.height);
+          const nw = Math.round(slice.sw * scale);
+          const nh = Math.round(srcCanvas.height * scale);
+          const dx = Math.floor((size - nw) / 2);
+          const dy = Math.floor((size - nh) / 2);
+          lctx.drawImage(srcCanvas, slice.sx, 0, slice.sw, srcCanvas.height, dx, dy, nw, nh);
+
+          const imgData = lctx.getImageData(0, 0, size, size).data;
+          const floatData = new Float32Array(3 * plane);
+          for (let i = 0; i < plane; i++) {
+            floatData[i] = imgData[i * 4] / 255.0;
+            floatData[plane + i] = imgData[i * 4 + 1] / 255.0;
+            floatData[2 * plane + i] = imgData[i * 4 + 2] / 255.0;
           }
-          if (bestC >= 0 && labels[bestC]) {
-            const cx = transposed ? data[i * numAttrs + 0] : data[0 * numBoxes + i];
-            const cy = transposed ? data[i * numAttrs + 1] : data[1 * numBoxes + i];
-            const w  = transposed ? data[i * numAttrs + 2] : data[2 * numBoxes + i];
-            const h  = transposed ? data[i * numAttrs + 3] : data[3 * numBoxes + i];
-            dets.push({ cx, cy, x1: cx - w/2, y1: cy - h/2, x2: cx + w/2, y2: cy + h/2, score: bestS, code: labels[bestC] });
+          const tensor = new ort.Tensor('float32', floatData, [1, 3, size, size]);
+          const results = await cachedOnnxSession.run({ [inputName]: tensor });
+          const out = results[cachedOnnxSession.outputNames[0]];
+          const dims = out.dims;
+          const data = out.data;
+
+          let numAttrs, numBoxes, transposed = false;
+          if (dims.length === 3 && dims[1] < dims[2]) {
+            numAttrs = dims[1]; numBoxes = dims[2]; transposed = false;
+          } else {
+            numBoxes = dims[1]; numAttrs = dims[2]; transposed = true;
+          }
+          nc = numAttrs - 4;
+          const labels = nc === 42 ? YOLO_42_LABELS : (nc === 38 ? YOLO_38_LABELS : YOLO_34_LABELS);
+
+          for (let i = 0; i < numBoxes; i++) {
+            let bestC = -1, bestS = confThreshold;
+            for (let c = 0; c < nc; c++) {
+              const s = transposed ? data[i * numAttrs + 4 + c] : data[(4 + c) * numBoxes + i];
+              if (s > bestS) { bestS = s; bestC = c; }
+            }
+            if (bestC >= 0 && labels[bestC]) {
+              const cx = transposed ? data[i * numAttrs + 0] : data[0 * numBoxes + i];
+              const cy = transposed ? data[i * numAttrs + 1] : data[1 * numBoxes + i];
+              const w  = transposed ? data[i * numAttrs + 2] : data[2 * numBoxes + i];
+              const h  = transposed ? data[i * numAttrs + 3] : data[3 * numBoxes + i];
+
+              // Skip partial tiles clipped against an internal overlapping seam
+              if (slices.length > 1) {
+                const bx1 = cx - w / 2, bx2 = cx + w / 2;
+                if (sIdx > 0 && (bx1 - dx) < 4) continue;
+                if (sIdx < slices.length - 1 && (dx + nw - bx2) < 4) continue;
+              }
+
+              const origCx = slice.sx + (cx - dx) / scale;
+              const origCy = (cy - dy) / scale;
+              const origW = w / scale;
+              const origH = h / scale;
+              dets.push({
+                cx: origCx,
+                cy: origCy,
+                w: origW,
+                h: origH,
+                x1: origCx - origW / 2,
+                y1: origCy - origH / 2,
+                x2: origCx + origW / 2,
+                y2: origCy + origH / 2,
+                score: bestS,
+                code: labels[bestC]
+              });
+            }
           }
         }
+
         dets.sort((a, b) => b.score - a.score);
         const kept = [];
         for (const d of dets) {
-          if (kept.every(k => boxIoU(k, d) < 0.45)) kept.push(d);
+          const overlaps = kept.some(k =>
+            boxIoU(k, d) >= 0.45 ||
+            (Math.abs(k.cx - d.cx) < Math.min(k.w, d.w) * 0.45 && Math.abs(k.cy - d.cy) < Math.min(k.h, d.h) * 0.45)
+          );
+          if (!overlaps) kept.push(d);
         }
-        kept.sort((a, b) => a.cx - b.cx);
+        const avgH = kept.length ? kept.reduce((s, d) => s + d.h, 0) / kept.length : 100;
+        kept.sort((a, b) => (Math.abs(a.cy - b.cy) > avgH * 0.55 ? a.cy - b.cy : a.cx - b.cx));
         const tiles = [], flowers = [];
         kept.forEach(d => {
           if (d.code.startsWith('f')) { if (flowers.length < 8) flowers.push(d.code); }
           else if (tiles.length < 18) tiles.push(d.code);
         });
-        return { tiles, flowers, nc };
+        return { tiles, flowers, nc, sliceCount: slices.length };
       }
 
       async function runAiFlowerOnly(base64, mime, signal) {
@@ -2915,7 +3044,7 @@ Codes: f1-f4 (blue Arabic 1-4), f5-f8 (red Chinese 一-四). Return {"flowers":[
           } catch (err) {
             const m = err?.message || '';
             if (/404|fetch|Failed to fetch|NetworkError/i.test(m)) {
-              showFlowAiBanner('red', '搵唔到 mahjong.onnx 模型檔：請先將開源 .onnx 模型改名為 mahjong.onnx 並放上你嘅 GitHub 倉庫（或喺設定改用雲端 AI）。', false);
+              showFlowAiBanner('red', '找不到 ONNX 模型檔案，請確認倉庫檔案或改用 AI 識別。', false);
             } else {
               showFlowAiBanner('red', `本地 ONNX 識牌失敗：${m}`, false);
             }
@@ -2925,7 +3054,7 @@ Codes: f1-f4 (blue Arabic 1-4), f5-f8 (red Chinese 一-四). Return {"flowers":[
           return;
         }
         if (!apiKey) {
-          showFlowAiBanner('amber', '未設定 API Key。請先喺「設定」貼上免費 OpenRouter API Key，或者直接喺下面點牌計番。', false);
+          showFlowAiBanner('amber', '尚未設定 API 金鑰。請於「設定」輸入 OpenRouter 金鑰，或直接手動選牌。', false);
           return;
         }
 
@@ -2936,13 +3065,13 @@ Codes: f1-f4 (blue Arabic 1-4), f5-f8 (red Chinese 一-四). Return {"flowers":[
 
         let sec = 0;
         stopAiTimer();
-        showFlowAiBanner('blue', 'AI 正在讀取裁切後嘅牌面（0 秒）...', true);
+        showFlowAiBanner('blue', 'AI 識別中（0 秒）...', true);
         aiTimerInterval = setInterval(() => {
           sec += 1;
           document.getElementById('flowAiBannerText').textContent =
             sec >= 10
-              ? `AI 正在讀取牌面（${sec} 秒）... 免費模型高峰期會較慢，可按「停止」改用手動點牌`
-              : `AI 正在讀取裁切後嘅牌面（${sec} 秒）...`;
+              ? `AI 識別中（${sec} 秒）... 繁忙時段較慢，可停止並手動選牌`
+              : `AI 識別中（${sec} 秒）...`;
         }, 1000);
 
         // Minimalist strict JSON prompt: AI ONLY outputs raw JSON tile codes, zero extra text!
@@ -2987,9 +3116,12 @@ Rules: Put each tile in tiles OR flowers (not both). Do not guess or auto-comple
             recordAiUsage();
             rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
           } else {
-            const endpoint = provider === 'openrouter' ? 'https://openrouter.ai/api/v1/chat/completions' : (state.config.customBaseUrl || '').trim();
+            const endpoint = provider === 'openrouter'
+              ? 'https://openrouter.ai/api/v1/chat/completions'
+              : (provider === 'deepseek' ? 'https://api.deepseek.com/chat/completions' : (state.config.customBaseUrl || '').trim());
             if (!endpoint.startsWith('https://')) throw new Error('請檢查 API Endpoint URL');
-            const model = (state.config.aiModel || 'openrouter/free').trim();
+            const defaultModel = provider === 'deepseek' ? 'deepseek-flash' : (provider === 'custom' ? 'qwen-vl-max' : 'openrouter/free');
+            const model = (state.config.aiModel || defaultModel).trim();
             const headers = { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` };
             if (provider === 'openrouter') headers['X-Title'] = 'HK Mahjong Scorer';
             const basePayload = {
@@ -2999,7 +3131,7 @@ Rules: Put each tile in tiles OR flowers (not both). Do not guess or auto-comple
               response_format: { type: 'json_object' },
               messages: [
                 { role: 'system', content: systemPrompt },
-                { role: 'user', content: [{ type: 'text', text: promptText }, { type: 'image_url', image_url: { url: `data:${mime};base64,${base64}` } }] }
+                { role: 'user', content: [{ type: 'text', text: promptText }, { type: 'image_url', image_url: { url: `data:${mime};base64,${base64}`, detail: 'high' } }] }
               ]
             };
             if (provider === 'openrouter') basePayload.reasoning = { effort: 'none', exclude: true };
@@ -3025,7 +3157,11 @@ Rules: Put each tile in tiles OR flowers (not both). Do not guess or auto-comple
             }
             if (!resp.ok) {
               recordAiUsage();
-              throw new Error(data?.error?.message || data?.message || `HTTP ${resp.status}`);
+              let msg = data?.error?.message || data?.message || `HTTP ${resp.status}`;
+              if (provider === 'deepseek' && /image_url/i.test(msg)) {
+                msg += '（請選擇 deepseek-flash，純文字模型不支援圖片）';
+              }
+              throw new Error(msg);
             }
             recordAiUsage();
             rawText = data?.choices?.[0]?.message?.content || '';
@@ -3048,7 +3184,7 @@ Rules: Put each tile in tiles OR flowers (not both). Do not guess or auto-comple
           const validFlowers = rawFlowers.map(s => String(s).toLowerCase().trim()).filter(c => TILES[c] && TILES[c].isFlower);
 
           if (validTiles.length === 0) {
-            showFlowAiBanner('red', '認唔到清晰牌面，請重影並框實啲副牌，或者直接點下面嘅麻雀牌。', false);
+            showFlowAiBanner('red', '未能識別牌面，請重新拍攝並框選清晰牌組，或手動選牌。', false);
           } else {
             flow.hand = validTiles.slice(0, 18);
             flow.flowers = Array.from(new Set(validFlowers));
@@ -3057,7 +3193,7 @@ Rules: Put each tile in tiles OR flowers (not both). Do not guess or auto-comple
           }
         } catch (err) {
           if (err.name === 'AbortError' || err === 'timeout') {
-            showFlowAiBanner('amber', 'AI 回應逾時或已停止（免費模型高峰期較易塞車）。你可以重試，或者直接喺下面點牌計番。', false);
+            showFlowAiBanner('amber', 'AI 回應逾時或已停止，請重試或手動選牌。', false);
           } else {
             showFlowAiBanner('red', `AI 識牌失敗：${err.message || '請檢查 API Key 或網絡'}。`, false);
           }
@@ -3086,7 +3222,7 @@ Rules: Put each tile in tiles OR flowers (not both). Do not guess or auto-comple
       async function fetchOpenRouterQuota(notify) {
         const apiKey = (state.config.apiKey || '').trim();
         if (state.config.aiProvider !== 'openrouter' || !apiKey) {
-          if (notify) showToast('請先喺設定貼上 OpenRouter API Key');
+          if (notify) showToast('請先於設定輸入 OpenRouter API Key');
           return;
         }
         const btn = document.getElementById('btnRefreshQuota');
@@ -3218,10 +3354,12 @@ Rules: Put each tile in tiles OR flowers (not both). Do not guess or auto-comple
         document.getElementById('cfgWildcardTileWrap').classList.toggle('hidden', (c.wildcardMode || 'off') !== 'custom');
         document.getElementById('cfgWildcardNoGhostBonus').value = c.wildcardNoGhostBonus || '0';
         document.getElementById('cfgWildcardFourAuto').value = c.wildcardFourAutoWin === false ? 'no' : 'yes';
-        document.getElementById('cfgAiProvider').value = (c.aiProvider === 'onnx_hybrid' || c.aiProvider === 'openrouter') ? c.aiProvider : 'openrouter';
+        const presetModels = ['openrouter/free', 'deepseek/deepseek-v4.1-flash', 'qwen/qwen3-vl-235b-a22b-instruct', 'qwen/qwen2.5-vl-72b-instruct'];
+        const curModel = c.aiModel === 'deepseek-flash' ? 'deepseek/deepseek-v4.1-flash' : (c.aiModel || 'openrouter/free').trim();
+        document.getElementById('cfgAiProvider').value = c.aiProvider === 'onnx_hybrid' ? 'onnx_hybrid' : 'ai';
         document.getElementById('cfgApiKey').value = c.apiKey || '';
-        document.getElementById('cfgAiModel').value = c.aiModel || 'openrouter/free';
-        document.getElementById('cfgCustomUrl').value = c.customBaseUrl || '';
+        document.getElementById('cfgAiModelSelect').value = presetModels.includes(curModel) ? curModel : 'custom';
+        document.getElementById('cfgAiModel').value = curModel;
         document.getElementById('cfgOnnxUrl').value = c.onnxModelUrl || './mahjong-medium.onnx';
         document.getElementById('cfgOnnxFlowerAi').checked = c.onnxFlowerAi !== false;
         updateSettingsModeUI();
@@ -3239,23 +3377,11 @@ Rules: Put each tile in tiles OR flowers (not both). Do not guess or auto-comple
         document.getElementById('settingsHkBlock').classList.toggle('hidden', tempSettingsMode !== 'hk');
         document.getElementById('settingsPmzBlock').classList.toggle('hidden', tempSettingsMode !== 'paomazai');
       }
-      function updateProviderUI(resetModel) {
+      function updateProviderUI() {
         const prov = document.getElementById('cfgAiProvider').value;
+        const modelSel = document.getElementById('cfgAiModelSelect').value;
         document.getElementById('cfgOnnxWrap').classList.toggle('hidden', prov !== 'onnx_hybrid');
-        document.getElementById('cfgCustomUrlWrap').classList.toggle('hidden', prov !== 'custom');
-        const link = document.getElementById('cfgApiHelpLink');
-        const inp = document.getElementById('cfgAiModel');
-        if (prov === 'openrouter' || prov === 'onnx_hybrid') {
-          link.href = 'https://openrouter.ai/keys'; link.textContent = '前往 OpenRouter 拎 Key ↗';
-          if (resetModel) inp.value = 'openrouter/free';
-        } else if (prov === 'custom') {
-          link.href = 'https://bailian.console.alibabacloud.com/'; link.textContent = '通義千問控制台 ↗';
-          if (resetModel) inp.value = 'qwen-vl-max';
-        } else {
-          link.href = 'https://aistudio.google.com/apikey'; link.textContent = 'Google AI Studio ↗';
-          if (resetModel) inp.value = 'gemini-2.5-flash';
-        }
-        if (typeof syncAiTierUi === 'function') syncAiTierUi();
+        document.getElementById('cfgCustomModelWrap').classList.toggle('hidden', modelSel !== 'custom');
       }
       function updateBasePreview() {
         const b = Number(document.getElementById('cfgBaseUnit').value) || 2;
@@ -3329,7 +3455,7 @@ Rules: Put each tile in tiles OR flowers (not both). Do not guess or auto-comple
       document.getElementById('btnSettleArchiveSession').addEventListener('click', () => {
         if (state.history.length === 0) { showToast('本組局暫時未有牌局紀錄'); return; }
         document.getElementById('confirmTitle').textContent = '確認結算此組局？';
-        document.getElementById('confirmBody').textContent = '呢一組局嘅所有牌局、玩家名字同盈虧會完整封存到「紀錄」頁面，記分板將會清零準備下一組局。';
+        document.getElementById('confirmBody').textContent = '本組局之牌局、玩家及盈虧將封存至「紀錄」，記分板隨即歸零。';
         pendingConfirmAction = archiveCurrentSession;
         document.getElementById('confirmModal').classList.remove('hidden');
       });
@@ -3347,7 +3473,7 @@ Rules: Put each tile in tiles OR flowers (not both). Do not guess or auto-comple
         if (transfers.length) {
           lines.push('', '💸 過數建議：');
           transfers.forEach(t => lines.push(`${t.from} ➔ ${t.to}：${formatMoney(t.amount)}`));
-        } else lines.push('', '四家平手，唔使過數！');
+        } else lines.push('', '四家平手，無須結算。');
         copyText(lines.join('\n'));
       });
 
@@ -3465,7 +3591,7 @@ Rules: Put each tile in tiles OR flowers (not both). Do not guess or auto-comple
         deltas[loser] = -amt; deltas[flow.winner] = amt;
         recordRound({
           type: 'kong', mode: 'paomazai', winner: flow.winner, loser, winType: 'chong', fan: 0, horses: 0,
-          deltas, desc: `大明槓（${state.players[loser].name} 付 1.5底）`, splitText: `${state.players[loser].name} 俾 ${state.players[flow.winner].name} ${formatMoney(amt)}`, handSummary: ''
+          deltas, desc: `大明槓（${state.players[loser].name} 付 1.5底）`, splitText: `${state.players[loser].name} 付 ${state.players[flow.winner].name} ${formatMoney(amt)}`, handSummary: ''
         });
         document.getElementById('scoreFlowModal').classList.add('hidden');
       });
@@ -3476,7 +3602,7 @@ Rules: Put each tile in tiles OR flowers (not both). Do not guess or auto-comple
         for (let i = 0; i < 4; i++) deltas[i] = i === flow.winner ? Math.round(per * 3 * 100) / 100 : -per;
         recordRound({
           type: 'kong', mode: 'paomazai', winner: flow.winner, loser: -1, winType: 'zimo', fan: 0, horses: 0,
-          deltas, desc: '加槓（三家各付 0.5底）', splitText: `三家各俾 ${state.players[flow.winner].name} ${formatMoney(per)}`, handSummary: ''
+          deltas, desc: '加槓（三家各付 0.5底）', splitText: `三家各付 ${state.players[flow.winner].name} ${formatMoney(per)}`, handSummary: ''
         });
         document.getElementById('scoreFlowModal').classList.add('hidden');
       });
@@ -3486,7 +3612,7 @@ Rules: Put each tile in tiles OR flowers (not both). Do not guess or auto-comple
         for (let i = 0; i < 4; i++) deltas[i] = i === flow.winner ? base * 3 : -base;
         recordRound({
           type: 'kong', mode: 'paomazai', winner: flow.winner, loser: -1, winType: 'zimo', fan: 0, horses: 0,
-          deltas, desc: '暗槓（三家各付 1底）', splitText: `三家各俾 ${state.players[flow.winner].name} ${formatMoney(base)}`, handSummary: ''
+          deltas, desc: '暗槓（三家各付 1底）', splitText: `三家各付 ${state.players[flow.winner].name} ${formatMoney(base)}`, handSummary: ''
         });
         document.getElementById('scoreFlowModal').classList.add('hidden');
       });
@@ -3505,7 +3631,12 @@ Rules: Put each tile in tiles OR flowers (not both). Do not guess or auto-comple
         btn.addEventListener('click', () => { flow.winType = btn.dataset.tileWintype; renderFlowTilesStep(); });
       });
       document.querySelectorAll('.flag-chip').forEach(btn => {
-        btn.addEventListener('click', () => { flow.tileFlags[btn.dataset.flag] = !flow.tileFlags[btn.dataset.flag]; renderFlowTilesStep(); });
+        btn.addEventListener('click', () => {
+          const flag = btn.dataset.flag;
+          if (!flow.tileFlags[flag] && isTileFlagDisabled(flag)) return;
+          flow.tileFlags[flag] = !flow.tileFlags[flag];
+          renderFlowTilesStep();
+        });
       });
       document.getElementById('selectTileHorses').addEventListener('change', e => {
         flow.horses = Number(e.target.value); renderFlowTilesStep();
@@ -3598,10 +3729,14 @@ Rules: Put each tile in tiles OR flowers (not both). Do not guess or auto-comple
         state.config.wildcardCustomTile = document.getElementById('cfgWildcardTile').value;
         state.config.wildcardNoGhostBonus = document.getElementById('cfgWildcardNoGhostBonus').value;
         state.config.wildcardFourAutoWin = document.getElementById('cfgWildcardFourAuto').value === 'yes';
-        state.config.aiProvider = document.getElementById('cfgAiProvider').value;
+        const topMode = document.getElementById('cfgAiProvider').value;
+        const modelSel = document.getElementById('cfgAiModelSelect').value;
+        const resolvedModel = modelSel === 'custom'
+          ? (document.getElementById('cfgAiModel').value.trim() || 'openrouter/free')
+          : modelSel;
+        state.config.aiModel = resolvedModel;
+        state.config.aiProvider = topMode === 'onnx_hybrid' ? 'onnx_hybrid' : 'openrouter';
         state.config.apiKey = document.getElementById('cfgApiKey').value.trim();
-        state.config.aiModel = document.getElementById('cfgAiModel').value.trim() || 'openrouter/free';
-        state.config.customBaseUrl = document.getElementById('cfgCustomUrl').value.trim();
         state.config.onnxModelUrl = document.getElementById('cfgOnnxUrl').value.trim() || './mahjong-medium.onnx';
         state.config.onnxFlowerAi = document.getElementById('cfgOnnxFlowerAi').checked;
         saveState();
@@ -3623,38 +3758,10 @@ Rules: Put each tile in tiles OR flowers (not both). Do not guess or auto-comple
       document.addEventListener('gesturestart', e => e.preventDefault());
       document.addEventListener('gesturechange', e => e.preventDefault());
       document.addEventListener('gestureend', e => e.preventDefault());
-      function syncAiTierUi(forceTier) {
-        const val = (document.getElementById('cfgAiModel').value || '').trim();
-        const isFree = forceTier ? forceTier === 'free' : (val === 'openrouter/free' || val.endsWith(':free') || !val);
-        document.getElementById('aiTierFreeBox').classList.toggle('hidden', !isFree);
-        document.getElementById('aiTierPaidBox').classList.toggle('hidden', isFree);
-        document.getElementById('btnAiTierFree').className = `py-1.5 px-2 rounded-lg border text-xs font-bold transition ${
-          isFree ? 'bg-blue-700 text-white border-blue-700' : 'bg-white text-blue-900 border-blue-200'
-        }`;
-        document.getElementById('btnAiTierPaid').className = `py-1.5 px-2 rounded-lg border text-xs font-bold transition ${
-          !isFree ? 'bg-amber-600 text-white border-amber-600' : 'bg-white text-amber-900 border-amber-200'
-        }`;
-      }
-      document.getElementById('btnAiTierFree').addEventListener('click', () => {
-        const cur = (document.getElementById('cfgAiModel').value || '').trim();
-        if (!(cur === 'openrouter/free' || cur.endsWith(':free'))) {
-          document.getElementById('cfgAiModel').value = 'google/gemma-4-31b-it:free';
-        }
-        syncAiTierUi('free');
-      });
-      document.getElementById('btnAiTierPaid').addEventListener('click', () => {
-        const cur = (document.getElementById('cfgAiModel').value || '').trim();
-        if (cur === 'openrouter/free' || cur.endsWith(':free') || !cur) {
-          document.getElementById('cfgAiModel').value = 'qwen/qwen3-vl-235b-a22b-instruct';
-        }
-        syncAiTierUi('paid');
-      });
-      document.getElementById('cfgAiModel').addEventListener('input', () => syncAiTierUi());
-      document.querySelectorAll('.pick-model-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.getElementById('cfgAiModel').value = btn.dataset.pickModel;
-          syncAiTierUi();
-        });
+      document.getElementById('cfgAiModelSelect').addEventListener('change', () => {
+        const v = document.getElementById('cfgAiModelSelect').value;
+        if (v !== 'custom') document.getElementById('cfgAiModel').value = v;
+        updateProviderUI();
       });
 
       // Init
