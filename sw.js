@@ -1,5 +1,5 @@
-/* 雀神計分簿 — Offline PWA Service Worker */
-const CACHE_NAME = 'hk-mahjong-scorer-v4';
+/* 雀神計分簿 — Offline PWA Service Worker (v8) */
+const CACHE_NAME = 'hk-mahjong-scorer-v8';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -27,13 +27,12 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
 
-  // Never intercept API calls (e.g. OpenRouter vision requests)
   const url = new URL(req.url);
-  if (url.hostname.includes('openrouter.ai')) return;
+  // Let browser natively handle API calls & external Google Fonts / CDNs (fixes iOS font loading!)
+  if (url.origin !== self.location.origin) return;
 
   const isDoc = req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('manifest.json');
   if (isDoc) {
-    // Network-first so updates show immediately when online, fallback to cache offline
     event.respondWith(
       fetch(req)
         .then((res) => {
@@ -48,12 +47,11 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first for icons, fonts, CDN scripts
   event.respondWith(
     caches.match(req).then((hit) => {
       if (hit) return hit;
       return fetch(req).then((res) => {
-        if (res && (res.status === 200 || res.type === 'opaque')) {
+        if (res && res.status === 200) {
           const clone = res.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
         }
