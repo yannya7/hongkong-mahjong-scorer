@@ -1,0 +1,31 @@
+{
+  "name": "雀神計分簿",
+  "short_name": "雀神計分簿",
+  "description": "香港麻將 & 跑馬仔專屬計分簿（胡桃會所版）",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#111814",
+  "theme_color": "#111814",
+  "lang": "zh-HK",
+  "icons": [
+    {
+      "src": "./icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
